@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceHub Pro - Worker Portal</title>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Custom colors for service platform */
+  --blue-500: #2563eb;
+  --blue-600: #1d4ed8;
+  --green-500: #10b981;
+  --green-600: #059669;
+  --orange-500: #f59e0b;
+  --orange-600: #d97706;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --gold: #fbbf24;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-card-border: rgba(var(--color-gray-400), 0.2);
+  }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: var(--line-height-normal);
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: var(--color-surface);
+    border-right: 1px solid var(--color-card-border);
+    padding: var(--space-24);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--color-primary);
+    border-radius: var(--radius-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: var(--font-size-xl);
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-12) var(--space-16);
+    border-radius: var(--radius-base);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-standard);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-base);
+}
+
+.nav-item:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+}
+
+.nav-item.active {
+    background-color: var(--blue-500);
+    color: white;
+}
+
+.nav-icon {
+    font-size: var(--font-size-xl);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 260px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-card-border);
+    padding: var(--space-16) var(--space-32);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+}
+
+.worker-profile {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+}
+
+.worker-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-500), var(--green-500));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.worker-info h3 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.worker-info p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-20);
+}
+
+.notification-bell {
+    position: relative;
+    cursor: pointer;
+    font-size: var(--font-size-2xl);
+    padding: var(--space-8);
+    border-radius: var(--radius-base);
+    transition: background-color var(--duration-fast);
+}
+
+.notification-bell:hover {
+    background-color: var(--color-secondary);
+}
+
+.notification-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: var(--red-500);
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-bold);
+}
+
+.status-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-16);
+    background-color: var(--color-secondary);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.status-toggle.online {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--green-500);
+}
+
+.status-toggle.offline {
+    background-color: var(--color-secondary);
+    color: var(--color-text-secondary);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.current-time {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+/* Content Area */
+.content-area {
+    padding: var(--space-32);
+    overflow-y: auto;
+}
+
+.view-section {
+    display: none;
+}
+
+.view-section.active {
+    display: block;
+}
+
+/* Metrics Cards */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-20);
+    margin-bottom: var(--space-32);
+}
+
+.metric-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-24);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.metric-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-16);
+}
+
+.metric-icon {
+    font-size: var(--font-size-3xl);
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.metric-icon.blue { background-color: rgba(37, 99, 235, 0.1); color: var(--blue-500); }
+.metric-icon.orange { background-color: rgba(245, 158, 11, 0.1); color: var(--orange-500); }
+.metric-icon.green { background-color: rgba(16, 185, 129, 0.1); color: var(--green-500); }
+.metric-icon.gold { background-color: rgba(251, 191, 36, 0.1); color: var(--gold); }
+
+.metric-value {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: var(--space-8);
+}
+
+.metric-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+.metric-subtitle {
+    font-size: var(--font-size-sm);
+    color: var(--green-500);
+}
+
+.star-rating {
+    display: flex;
+    gap: 2px;
+    font-size: var(--font-size-lg);
+    color: var(--gold);
+}
+
+/* Service Mode Selector */
+.service-mode-section {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-24);
+    margin-bottom: var(--space-32);
+}
+
+.section-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-20);
+    color: var(--color-text);
+}
+
+.service-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-12);
+    margin-bottom: var(--space-20);
+}
+
+.service-option {
+    padding: var(--space-16);
+    border: 2px solid var(--color-card-border);
+    border-radius: var(--radius-base);
+    cursor: pointer;
+    text-align: center;
+    transition: all var(--duration-fast);
+    background-color: var(--color-background);
+}
+
+.service-option:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-surface);
+}
+
+.service-option.selected {
+    border-color: var(--blue-500);
+    background-color: rgba(37, 99, 235, 0.1);
+}
+
+.service-option-icon {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-8);
+}
+
+.service-option-name {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.availability-controls {
+    display: flex;
+    gap: var(--space-16);
+    margin-top: var(--space-20);
+    flex-wrap: wrap;
+}
+
+.availability-option {
+    flex: 1;
+    min-width: 150px;
+    padding: var(--space-12) var(--space-16);
+    border: 2px solid var(--color-card-border);
+    border-radius: var(--radius-base);
+    cursor: pointer;
+    text-align: center;
+    transition: all var(--duration-fast);
+    font-weight: var(--font-weight-medium);
+}
+
+.availability-option.available {
+    border-color: var(--green-500);
+    background-color: rgba(16, 185, 129, 0.1);
+    color: var(--green-500);
+}
+
+.availability-option.busy {
+    border-color: var(--orange-500);
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--orange-500);
+}
+
+.availability-option.offline {
+    border-color: var(--color-text-secondary);
+    background-color: var(--color-secondary);
+    color: var(--color-text-secondary);
+}
+
+/* Orders Section */
+.orders-section {
+    margin-bottom: var(--space-32);
+}
+
+.orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: var(--space-20);
+}
+
+.order-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-20);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.order-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-16);
+}
+
+.order-id {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    font-size: var(--font-size-lg);
+}
+
+.urgency-badge {
+    padding: var(--space-4) var(--space-12);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+}
+
+.urgency-badge.urgent {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: var(--red-500);
+}
+
+.urgency-badge.standard {
+    background-color: rgba(37, 99, 235, 0.15);
+    color: var(--blue-500);
+}
+
+.order-service {
+    font-size: var(--font-size-base);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--space-12);
+}
+
+.order-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-8);
+    margin-bottom: var(--space-8);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.order-detail-icon {
+    margin-top: 2px;
+}
+
+.order-description {
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    margin: var(--space-16) 0;
+    padding: var(--space-12);
+    background-color: var(--color-background);
+    border-radius: var(--radius-base);
+    border-left: 3px solid var(--color-primary);
+}
+
+.order-payment {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--green-500);
+    margin-bottom: var(--space-16);
+}
+
+.order-actions {
+    display: flex;
+    gap: var(--space-12);
+}
+
+.btn {
+    padding: var(--space-12) var(--space-24);
+    border-radius: var(--radius-base);
+    border: none;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-standard);
+    font-family: var(--font-family-base);
+}
+
+.btn-primary {
+    background-color: var(--green-500);
+    color: white;
+    flex: 1;
+}
+
+.btn-primary:hover {
+    background-color: var(--green-600);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+    flex: 1;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-secondary-hover);
+}
+
+.btn-danger {
+    background-color: var(--red-500);
+    color: white;
+    flex: 1;
+}
+
+.btn-danger:hover {
+    background-color: var(--red-600);
+}
+
+/* Active Orders Table */
+.active-orders-section {
+    margin-bottom: var(--space-32);
+}
+
+.orders-table {
+    width: 100%;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.orders-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.orders-table th {
+    background-color: var(--color-background);
+    padding: var(--space-16);
+    text-align: left;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    border-bottom: 1px solid var(--color-card-border);
+}
+
+.orders-table td {
+    padding: var(--space-16);
+    border-bottom: 1px solid var(--color-card-border-inner);
+    font-size: var(--font-size-sm);
+}
+
+.orders-table tr:last-child td {
+    border-bottom: none;
+}
+
+.status-select {
+    padding: var(--space-6) var(--space-12);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    font-family: var(--font-family-base);
+}
+
+/* Earnings Overview */
+.earnings-overview {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-24);
+    margin-bottom: var(--space-32);
+}
+
+.earnings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-20);
+    margin-bottom: var(--space-24);
+}
+
+.earning-item {
+    text-align: center;
+    padding: var(--space-16);
+    background-color: var(--color-background);
+    border-radius: var(--radius-base);
+}
+
+.earning-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-8);
+}
+
+.earning-value {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.earning-value.green { color: var(--green-500); }
+.earning-value.blue { color: var(--blue-500); }
+.earning-value.purple { color: #8b5cf6; }
+.earning-value.orange { color: var(--orange-500); }
+
+.earnings-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 150px;
+    gap: var(--space-8);
+    padding: var(--space-16);
+    background-color: var(--color-background);
+    border-radius: var(--radius-base);
+}
+
+.chart-bar {
+    flex: 1;
+    background-color: var(--blue-500);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    min-height: 20px;
+    position: relative;
+    transition: all var(--duration-fast);
+}
+
+.chart-bar:hover {
+    background-color: var(--green-500);
+}
+
+.chart-bar-label {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}
+
+/* Recent Activity */
+.recent-activity {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-24);
+    margin-bottom: var(--space-32);
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+}
+
+.activity-item {
+    display: flex;
+    gap: var(--space-16);
+    padding-bottom: var(--space-16);
+    border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(37, 99, 235, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--blue-500);
+    flex-shrink: 0;
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    margin-bottom: var(--space-4);
+}
+
+.activity-time {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-16);
+    margin-bottom: var(--space-32);
+}
+
+.quick-action-btn {
+    padding: var(--space-16);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--duration-fast);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+}
+
+.quick-action-btn:hover {
+    background-color: var(--color-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Notification Toast */
+.notification-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: var(--space-16) var(--space-24);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    display: none;
+    align-items: center;
+    gap: var(--space-12);
+    z-index: 1000;
+    min-width: 300px;
+    animation: slideIn 0.3s ease;
+}
+
+.notification-toast.show {
+    display: flex;
+}
+
+.notification-toast.success {
+    border-left: 4px solid var(--green-500);
+}
+
+.notification-toast.error {
+    border-left: 4px solid var(--red-500);
+}
+
+.notification-toast.info {
+    border-left: 4px solid var(--blue-500);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: var(--space-32);
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-24);
+}
+
+.modal-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+.modal-close {
+    font-size: var(--font-size-3xl);
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    background: none;
+    border: none;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-body {
+    margin-bottom: var(--space-24);
+}
+
+.modal-footer {
+    display: flex;
+    gap: var(--space-12);
+    justify-content: flex-end;
+}
+
+/* Profile View */
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+}
+
+.form-section {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-24);
+}
+
+.form-group {
+    margin-bottom: var(--space-16);
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: var(--space-8);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+}
+
+.form-input {
+    width: 100%;
+    padding: var(--space-12);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+    font-family: var(--font-family-base);
+}
+
+.form-input:focus {
+    outline: 2px solid var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        padding: var(--space-12);
+        z-index: 100;
+        border-right: none;
+        border-top: 1px solid var(--color-card-border);
+    }
+
+    .logo {
+        display: none;
+    }
+
+    .nav-menu {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .nav-item {
+        flex-direction: column;
+        gap: var(--space-4);
+        padding: var(--space-8);
+        font-size: var(--font-size-xs);
+    }
+
+    .nav-icon {
+        font-size: var(--font-size-lg);
+    }
+
+    .main-content {
+        margin-left: 0;
+        margin-bottom: 70px;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: var(--space-16);
+        align-items: flex-start;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .orders-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .orders-table {
+        overflow-x: auto;
+    }
+
+    .content-area {
+        padding: var(--space-16);
+    }
+}
+
+@media (max-width: 480px) {
+    .header-right {
+        flex-wrap: wrap;
+    }
+
+    .worker-profile {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .order-actions {
+        flex-direction: column;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🔧</div>
+                <span>ServiceHub</span>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-item active" data-view="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-view="orders">
+                    <span class="nav-icon">📋</span>
+                    <span>Orders</span>
+                </div>
+                <div class="nav-item" data-view="earnings">
+                    <span class="nav-icon">💰</span>
+                    <span>Earnings</span>
+                </div>
+                <div class="nav-item" data-view="schedule">
+                    <span class="nav-icon">📅</span>
+                    <span>Schedule</span>
+                </div>
+                <div class="nav-item" data-view="profile">
+                    <span class="nav-icon">👤</span>
+                    <span>Profile</span>
+                </div>
+                <div class="nav-item" data-view="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Settings</span>
+                </div>
+                <div class="nav-item" data-view="help">
+                    <span class="nav-icon">❓</span>
+                    <span>Help &amp; Support</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <div class="worker-profile">
+                        <div class="worker-avatar">JS</div>
+                        <div class="worker-info">
+                            <h3>John Smith</h3>
+                            <p>Plumber - 8 years experience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="notification-bell" onclick="toggleNotifications()">
+                        🔔
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="status-toggle online" id="statusToggle" onclick="toggleStatus()">
+                        <span class="status-dot"></span>
+                        <span id="statusText">Online</span>
+                    </div>
+                    <div class="current-time" id="currentTime"></div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Dashboard View -->
+                <div class="view-section active" id="dashboard-view">
+                    <!-- Metrics Cards -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div>
+                                    <div class="metric-label">Total Orders</div>
+                                    <div class="metric-value" id="totalOrders">127</div>
+                                    <div class="metric-subtitle">+12 this month</div>
+                                </div>
+                                <div class="metric-icon blue">📋</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div>
+                                    <div class="metric-label">Pending Orders</div>
+                                    <div class="metric-value" id="pendingOrders">5</div>
+                                    <div class="metric-subtitle" style="color: var(--orange-500);">2 urgent</div>
+                                </div>
+                                <div class="metric-icon orange">⏰</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div>
+                                    <div class="metric-label">Monthly Earnings</div>
+                                    <div class="metric-value" id="monthlyEarnings">₹45,890</div>
+                                    <div class="metric-subtitle">+8% increase</div>
+                                </div>
+                                <div class="metric-icon green">💵</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div>
+                                    <div class="metric-label">Average Rating</div>
+                                    <div class="metric-value">4.8</div>
+                                    <div class="metric-subtitle">Excellent</div>
+                                    <div class="star-rating">⭐⭐⭐⭐⭐</div>
+                                </div>
+                                <div class="metric-icon gold">⭐</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Mode Selector -->
+                    <div class="service-mode-section">
+                        <h2 class="section-title">Active Service Mode</h2>
+                        <div class="service-mode-grid">
+                            <div class="service-option selected" data-service="plumbing">
+                                <div class="service-option-icon">🔧</div>
+                                <div class="service-option-name">Plumbing</div>
+                            </div>
+                            <div class="service-option" data-service="electrical">
+                                <div class="service-option-icon">⚡</div>
+                                <div class="service-option-name">Electrical Work</div>
+                            </div>
+                            <div class="service-option" data-service="cleaning">
+                                <div class="service-option-icon">🧹</div>
+                                <div class="service-option-name">Home Cleaning</div>
+                            </div>
+                            <div class="service-option" data-service="appliance">
+                                <div class="service-option-icon">🔌</div>
+                                <div class="service-option-name">Appliance Repair</div>
+                            </div>
+                            <div class="service-option" data-service="pest">
+                                <div class="service-option-icon">🐛</div>
+                                <div class="service-option-name">Pest Control</div>
+                            </div>
+                            <div class="service-option" data-service="landscaping">
+                                <div class="service-option-icon">🌳</div>
+                                <div class="service-option-name">Landscaping</div>
+                            </div>
+                            <div class="service-option" data-service="pool">
+                                <div class="service-option-icon">🏊</div>
+                                <div class="service-option-name">Pool Cleaning</div>
+                            </div>
+                        </div>
+                        <div class="availability-controls">
+                            <div class="availability-option available" data-status="available">✅ Available</div>
+                            <div class="availability-option" data-status="busy">⏳ Busy</div>
+                            <div class="availability-option" data-status="offline">🚫 Offline</div>
+                        </div>
+                    </div>
+
+                    <!-- Live Orders Section -->
+                    <div class="orders-section">
+                        <h2 class="section-title">New Order Requests</h2>
+                        <div class="orders-grid" id="liveOrdersGrid">
+                            <!-- Order cards will be dynamically added -->
+                        </div>
+                    </div>
+
+                    <!-- Active Orders Section -->
+                    <div class="active-orders-section">
+                        <h2 class="section-title">Orders In Progress</h2>
+                        <div class="orders-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Service</th>
+                                        <th>Location</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="activeOrdersTable">
+                                    <!-- Active orders will be dynamically added -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Earnings Overview -->
+                    <div class="earnings-overview">
+                        <h2 class="section-title">Earnings Summary</h2>
+                        <div class="earnings-grid">
+                            <div class="earning-item">
+                                <div class="earning-label">Today's Earnings</div>
+                                <div class="earning-value green">₹2,450</div>
+                            </div>
+                            <div class="earning-item">
+                                <div class="earning-label">This Week</div>
+                                <div class="earning-value blue">₹12,890</div>
+                            </div>
+                            <div class="earning-item">
+                                <div class="earning-label">This Month</div>
+                                <div class="earning-value purple">₹45,890</div>
+                            </div>
+                            <div class="earning-item">
+                                <div class="earning-label">Pending Payments</div>
+                                <div class="earning-value orange">₹3,200</div>
+                            </div>
+                        </div>
+                        <div class="earnings-chart" id="earningsChart">
+                            <!-- Chart bars will be dynamically added -->
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <h2 class="section-title">Recent Activity</h2>
+                        <div class="activity-list" id="activityList">
+                            <!-- Activity items will be dynamically added -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" onclick="reportIssue()">📝 Report Issue</button>
+                        <button class="quick-action-btn" onclick="contactSupport()">💬 Contact Support</button>
+                        <button class="quick-action-btn" onclick="updateAvailability()">🔄 Update Availability</button>
+                        <button class="quick-action-btn" onclick="viewSchedule()">📅 View Schedule</button>
+                    </div>
+                </div>
+
+                <!-- Orders View -->
+                <div class="view-section" id="orders-view">
+                    <h2 class="section-title">All Orders</h2>
+                    <p style="color: var(--color-text-secondary);">Complete order management interface with filters and search functionality</p>
+                </div>
+
+                <!-- Earnings View -->
+                <div class="view-section" id="earnings-view">
+                    <h2 class="section-title">Earnings Report</h2>
+                    <div class="earnings-overview">
+                        <div class="earnings-grid">
+                            <div class="earning-item">
+                                <div class="earning-label">Total Earnings (All Time)</div>
+                                <div class="earning-value green">₹2,45,890</div>
+                            </div>
+                            <div class="earning-item">
+                                <div class="earning-label">This Month</div>
+                                <div class="earning-value blue">₹45,890</div>
+                            </div>
+                            <div class="earning-item">
+                                <div class="earning-label">Average Per Order</div>
+                                <div class="earning-value purple">₹1,936</div>
+                            </div>
+                            <div class="earning-item">
+                                <div class="earning-label">Pending Payments</div>
+                                <div class="earning-value orange">₹3,200</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule View -->
+                <div class="view-section" id="schedule-view">
+                    <h2 class="section-title">My Schedule</h2>
+                    <p style="color: var(--color-text-secondary);">Calendar view with all your bookings and available slots</p>
+                </div>
+
+                <!-- Profile View -->
+                <div class="view-section" id="profile-view">
+                    <h2 class="section-title">My Profile</h2>
+                    <div class="profile-form">
+                        <div class="form-section">
+                            <h3 style="margin-bottom: var(--space-16);">Personal Information</h3>
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-input" value="John Smith">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-input" value="+91 9876543210">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-input" value="john.smith@servicehub.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Address</label>
+                                <input type="text" class="form-input" value="456 Worker Colony, City">
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3 style="margin-bottom: var(--space-16);">Professional Details</h3>
+                            <div class="form-group">
+                                <label class="form-label">Primary Service</label>
+                                <input type="text" class="form-input" value="Plumbing">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Experience</label>
+                                <input type="text" class="form-input" value="8 years">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">License Number</label>
+                                <input type="text" class="form-input" value="PLB-2345-6789">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveProfile()">Update Profile</button>
+                    </div>
+                </div>
+
+                <!-- Settings View -->
+                <div class="view-section" id="settings-view">
+                    <h2 class="section-title">Settings</h2>
+                    <p style="color: var(--color-text-secondary);">Manage your preferences and account settings</p>
+                </div>
+
+                <!-- Help View -->
+                <div class="view-section" id="help-view">
+                    <h2 class="section-title">Help &amp; Support</h2>
+                    <div class="form-section">
+                        <p style="margin-bottom: var(--space-16); color: var(--color-text-secondary);">Need assistance? Contact our support team:</p>
+                        <p><strong>Email:</strong> support@servicehub.com</p>
+                        <p><strong>Phone:</strong> +91 1800-123-4567</p>
+                        <p style="margin-top: var(--space-16);"><strong>Working Hours:</strong> 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="notificationToast">
+        <span id="notificationIcon">✅</span>
+        <span id="notificationText">Notification message</span>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Order Details</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be dynamically added -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

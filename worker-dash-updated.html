@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceHub Pro - Worker Portal</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-teal-800: rgba(41, 150, 161, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--color-cream-50);
+            color: var(--color-charcoal-800);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--color-white);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .worker-status {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .worker-info-display {
+            text-align: right;
+            font-size: 13px;
+        }
+
+        .worker-info-display .worker-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .worker-email {
+            opacity: 0.9;
+            font-size: 12px;
+        }
+
+        #logoutBtn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--color-white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        #logoutBtn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: var(--color-slate-500);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-teal-600);
+            margin-bottom: 5px;
+        }
+
+        .stat-meta {
+            font-size: 12px;
+            color: var(--color-gray-400);
+        }
+
+        .section {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            color: var(--color-charcoal-800);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--color-teal-300);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .service-btn {
+            padding: 15px;
+            border: 2px solid var(--color-gray-300);
+            border-radius: 8px;
+            background: var(--color-cream-50);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-weight: 600;
+            color: var(--color-charcoal-800);
+        }
+
+        .service-btn:hover,
+        .service-btn.active {
+            border-color: var(--color-teal-600);
+            background: var(--color-teal-300);
+            color: var(--color-white);
+            transform: translateY(-2px);
+        }
+
+        .status-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .status-option {
+            padding: 20px;
+            border: 2px solid var(--color-gray-300);
+            border-radius: 8px;
+            background: var(--color-cream-50);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .status-option:hover,
+        .status-option.selected {
+            border-color: var(--color-teal-600);
+            background: var(--color-teal-300);
+            color: var(--color-white);
+        }
+
+        .emoji {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th {
+            background: var(--color-gray-200);
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--color-charcoal-800);
+            border-bottom: 2px solid var(--color-gray-300);
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--color-gray-200);
+        }
+
+        tr:hover {
+            background: var(--color-cream-50);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-urgent {
+            background: #fee;
+            color: #c33;
+        }
+
+        .badge-standard {
+            background: #eef;
+            color: #33c;
+        }
+
+        .earnings-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .earning-item {
+            background: var(--color-cream-50);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .earning-label {
+            font-size: 12px;
+            color: var(--color-slate-500);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .earning-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-teal-600);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-charcoal-800);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--color-gray-300);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: var(--color-teal-600);
+            color: var(--color-white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--color-teal-700);
+            transform: translateY(-2px);
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert.success {
+            background: #efe;
+            color: #3c3;
+            border: 1px solid #cfc;
+        }
+
+        .alert.error {
+            background: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+        }
+
+        .alert.info {
+            background: #eef;
+            color: #33c;
+            border: 1px solid #ccf;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-left,
+            .header-right {
+                width: 100%;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .status-selector {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+    <!-- IMPORTANT: Link the auth.js file here -->
+    <script src="auth-fixed.js"></script>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <h1 class="header-name">👷 Worker Dashboard</h1>
+            <div class="worker-status">Status: Loading...</div>
+        </div>
+        <div class="header-right">
+            <div class="worker-info-display">
+                <div class="worker-name">Loading...</div>
+                <div class="worker-email">Loading...</div>
+            </div>
+            <button id="logoutBtn">🚪 Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="alert" class="alert"></div>
+
+        <!-- Dashboard Stats -->
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <div class="stat-value">127</div>
+                <div class="stat-meta">+12 this month</div>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Orders</h3>
+                <div class="stat-value">5</div>
+                <div class="stat-meta">2 urgent</div>
+            </div>
+            <div class="stat-card">
+                <h3>Monthly Earnings</h3>
+                <div class="stat-value">₹45,890</div>
+                <div class="stat-meta">+8% increase</div>
+            </div>
+            <div class="stat-card">
+                <h3>Average Rating</h3>
+                <div class="stat-value">4.8</div>
+                <div class="stat-meta">Excellent</div>
+            </div>
+        </div>
+
+        <!-- Active Service Mode -->
+        <div class="section">
+            <h2>🔧 Active Service Mode</h2>
+            <div class="service-grid">
+                <button class="service-btn">Plumbing</button>
+                <button class="service-btn">Electrical Work</button>
+                <button class="service-btn">Home Cleaning</button>
+                <button class="service-btn">Appliance Repair</button>
+                <button class="service-btn">Pest Control</button>
+                <button class="service-btn">Landscaping</button>
+                <button class="service-btn">Pool Cleaning</button>
+            </div>
+
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">Availability Status</h3>
+            <div class="status-selector">
+                <div class="status-option selected">
+                    <div class="emoji">✅</div>
+                    <div>Available</div>
+                </div>
+                <div class="status-option">
+                    <div class="emoji">⏳</div>
+                    <div>Busy</div>
+                </div>
+                <div class="status-option">
+                    <div class="emoji">🚫</div>
+                    <div>Offline</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Order Requests -->
+        <div class="section">
+            <h2>📋 New Order Requests</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Service</th>
+                        <th>Customer</th>
+                        <th>Location</th>
+                        <th>Time</th>
+                        <th>Urgency</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ORD-2891</td>
+                        <td>Plumbing Repair</td>
+                        <td>Sarah Johnson</td>
+                        <td>123 Park Avenue, Sector 5</td>
+                        <td>Today, 3:00 PM</td>
+                        <td><span class="badge badge-urgent">Urgent</span></td>
+                        <td>
+                            <button class="btn action-btn">Accept</button>
+                            <button class="btn action-btn" style="background: #999;">Decline</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Orders In Progress -->
+        <div class="section">
+            <h2>⚙️ Orders In Progress</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Location</th>
+                        <th>Time Started</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ORD-2885</td>
+                        <td>Mike Wilson</td>
+                        <td>Plumbing Repair</td>
+                        <td>56 Main St</td>
+                        <td>11:00 AM</td>
+                        <td><span class="badge badge-standard">In Progress</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Earnings Summary -->
+        <div class="section">
+            <h2>💰 Earnings Summary</h2>
+            <div class="earnings-summary">
+                <div class="earning-item">
+                    <div class="earning-label">Today's Earnings</div>
+                    <div class="earning-value">₹2,450</div>
+                </div>
+                <div class="earning-item">
+                    <div class="earning-label">This Week</div>
+                    <div class="earning-value">₹12,890</div>
+                </div>
+                <div class="earning-item">
+                    <div class="earning-label">This Month</div>
+                    <div class="earning-value">₹45,890</div>
+                </div>
+                <div class="earning-item">
+                    <div class="earning-label">Pending Payments</div>
+                    <div class="earning-value">₹3,200</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Profile Section -->
+        <div class="section">
+            <h2>👤 My Profile</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <div>
+                    <h3 style="margin-bottom: 15px;">Personal Information</h3>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Your full name" />
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com" />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="+91 XXXXX XXXXX" />
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 15px;">Professional Details</h3>
+                    <div class="form-group">
+                        <label>Experience (Years)</label>
+                        <input type="number" placeholder="Years of experience" />
+                    </div>
+                    <div class="form-group">
+                        <label>Specialization</label>
+                        <input type="text" placeholder="Your main skill" />
+                    </div>
+                </div>
+            </div>
+            <button class="btn" style="margin-top: 20px;">Save Changes</button>
+        </div>
+
+        <!-- Help & Support -->
+        <div class="section">
+            <h2>❓ Help & Support</h2>
+            <p style="margin-bottom: 20px;">Need assistance? Contact our support team:</p>
+            <p><strong>📧 Email:</strong> support@servicehub.com</p>
+            <p><strong>📞 Phone:</strong> +91 1800-123-4567</p>
+            <p><strong>⏰ Working Hours:</strong> 24/7</p>
+        </div>
+    </div>
+
+    <!-- IMPORTANT: Authentication Script -->
+    <script>
+        // Protect this page - only workers can access
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize auth system first
+            initializeAuthSystem();
+
+            // Check if user is logged in and is a worker
+            if (!protectRoute('worker')) {
+                return; // User not authorized, already redirected
+            }
+
+            // Get current user
+            const user = getCurrentUser();
+
+            if (user) {
+                // Update worker name in header
+                const headerName = document.querySelector('.header-name');
+                if (headerName) {
+                    headerName.textContent = `👷 ${user.name} - Worker Dashboard`;
+                }
+
+                // Update worker info display
+                const workerNameElements = document.querySelectorAll('.worker-name');
+                workerNameElements.forEach(el => {
+                    el.textContent = user.name;
+                });
+
+                // Update email
+                const emailElements = document.querySelectorAll('.worker-email');
+                emailElements.forEach(el => {
+                    el.textContent = user.email;
+                });
+
+                // Update status badge
+                const users = JSON.parse(localStorage.getItem('platformUsers'));
+                const workerData = users.approvedWorkers.find(w => w.id === user.userId);
+
+                const statusDisplay = document.querySelector('.worker-status');
+                if (statusDisplay) {
+                    if (workerData && workerData.approved) {
+                        statusDisplay.innerHTML = `<span style="background: #10b981; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px;">✓ Approved & Active</span>`;
+                    } else {
+                        statusDisplay.innerHTML = `<span style="background: #f59e0b; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px;">⏳ Pending Approval</span>`;
+                    }
+                }
+
+                // Add logout functionality
+                const logoutBtn = document.getElementById('logoutBtn');
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        if (confirm('Are you sure you want to logout?')) {
+                            logout();
+                            // Redirect to login-premium.html (the correct login file)
+                            window.location.href = 'login-premium.html';
+                        }
+                    });
+                }
+
+                // Add event listeners for service buttons
+                const serviceBtns = document.querySelectorAll('.service-btn');
+                serviceBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        serviceBtns.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+
+                // Add event listeners for status options
+                const statusOptions = document.querySelectorAll('.status-option');
+                statusOptions.forEach(option => {
+                    option.addEventListener('click', function() {
+                        statusOptions.forEach(o => o.classList.remove('selected'));
+                        this.classList.add('selected');
+                    });
+                });
+            }
+        });
+
+        function showAlert(message, type = 'info') {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = `alert show ${type}`;
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

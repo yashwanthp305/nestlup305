@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        /* Sidebar Dash */
+        .sidebar-dash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100vh;
+            background: linear-gradient(180deg, #17a2b8 0%, #138496 100%);
+            z-index: 1030;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        body { 
+            font-family: Arial, sans-serif;
+            margin-left: 8px;
+        }
+
+        .navbar {
+            background-color: #f8f9fa;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: #17a2b8 !important;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            border: none;
+            color: white;
+            border-radius: 6px;
+            padding: 8px 15px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #138496 0%, #0f5f6f 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(23, 162, 184, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-signup {
+            background: #ffffff;
+            border: 2px solid #17a2b8;
+            color: #17a2b8;
+            border-radius: 6px;
+            padding: 8px 15px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-signup:hover {
+            background: #17a2b8;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(23, 162, 184, 0.3);
+            text-decoration: none;
+        }
+
+        .hero { 
+            background-size: cover; 
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 400px; 
+            color: white; 
+            text-align: center; 
+            padding-top: 150px;
+            animation: slideshow 12s infinite;
+        }
+
+        @keyframes slideshow {
+            0% { background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); }
+            25% { background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); }
+            50% { background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); }
+            75% { background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); }
+            100% { background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); }
+        }
+
+        .service-img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; cursor: pointer; }
+        .service-card { transition: transform 0.2s; margin-bottom: 20px; }
+        .service-card:hover { transform: scale(1.05); }
+        .search-container { margin-bottom: 10px; text-align: center; position: relative; }
+        .search-input { max-width: 400px; display: inline-block; padding-left: 40px; }
+        .search-icon { position: absolute; left: 35px; color: #999; }
+        .no-results { display: none; text-align: center; margin-top: 20px; color: #666; }
+        .stars { color: #ffc107; }
+
+        @media (max-width: 768px) {
+            .auth-buttons {
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+            }
+
+            .btn-login, .btn-signup {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 400px;
+    margin-bottom: 24px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-base);
+    padding: 8px 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+.search-icon {
+    font-size: 18px;
+    color: var(--color-text-secondary);
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+    background: transparent;
+    padding: 6px 8px;
+    border-radius: var(--radius-base);
+    transition: border-color 0.25s ease;
+}
+
+.search-input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.search-input:focus {
+    border-color: var(--color-primary);
+}
+
+.btn-outline-secondary {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 6px 12px;
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    border-radius: var(--radius-base);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-btn-primary-text);
+}
+
+.mt-2 {
+    margin-top: 8px;
+}
+
+        
+    </style>
+</head>
+<body>
+    <!-- Left Sidebar Dash -->
+    <div class="sidebar-dash"></div>
+    
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="dashcu.html">
+            <i class="fas fa-home"></i> Nestlup - Home Services
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a class="nav-link" href="#services" data-translate="services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="booking_page.html" data-translate="book_now">Book Now</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Language
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="languageDropdown">
+                        <a class="dropdown-item" href="#" data-lang="en">English</a>
+                        <a class="dropdown-item" href="#" data-lang="ta">தமிழ் (Tamil)</a>
+                        <a class="dropdown-item" href="#" data-lang="te">తెలుగు (Telugu)</a>
+                        <a class="dropdown-item" href="#" data-lang="kn">ಕನ್ನಡ (Kannada)</a>
+                        <a class="dropdown-item" href="#" data-lang="hi">हिन्दी (Hindi)</a>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Auth Buttons -->
+            <div class="auth-buttons ml-auto">
+                <a href="login.html" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+                <a href="singup.html" class="btn-signup">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" id="serviceSearch" class="form-control search-input" placeholder="Search for services" data-translate-placeholder="search_placeholder">
+        <button id="clearSearch" class="btn btn-outline-secondary mt-2" data-translate="clear_search">Clear Search</button>
+    </div>
+    
+    <section class="hero">
+        <h1 data-translate="hero_title">Welcome to Nestlup Home Service</h1>
+        <p data-translate="hero_subtitle">Your trusted partner for all home needs.</p>
+        <a href="booking_page.html" class="btn btn-primary" data-translate="book_service">Book a Service</a>
+        <a href="sep-map.html" class="btn btn-secondary ml-3" data-translate="view_maps">View Locations on Map</a>
+    </section>
+
+    <section id="services" class="container my-5">
+        <h2 class="text-center mb-4" data-translate="our_services">Our Services</h2>
+        
+        <div id="noResults" class="no-results" data-translate="no_results">No services found. Try a different search term.</div>
+        
+        <div class="row" id="servicesGrid">
+            <div class="col-md-4 text-center mb-4 service-card" data-search="cleaning deep cleaning carpet cleaning window cleaning move-in/out cleaning kitchen cleaning bathroom cleaning upholstery cleaning post-construction cleaning">
+                <a href="cleaning.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Cleaning Supplies" class="service-img mb-3">
+                    <h5 data-translate="cleaning_title">Cleaning</h5>
+                    <p data-translate="cleaning_desc">Professional cleaning for homes and offices.</p>
+                </a>
+            </div>
+            <div class="col-md-4 text-center mb-4 service-card" data-search="repairs plumbing repairs electrical repairs appliance repairs roof repairs drywall repairs flooring repairs door repairs hvac tune-ups">
+                <a href="electrical.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Plumbing Tools" class="service-img mb-3">
+                    <h5 data-translate="repairs_title">Electrical Repairs</h5>
+                    <p data-translate="repairs_desc">Expert electrical, and more.</p>
+                </a>
+            </div>
+            <div class="col-md-4 text-center mb-4 service-card" data-search="installations smart home setup appliance installation flooring installation fixture installation">
+                <a href="installation.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.2jT6YyKCsawHrNKBXZM9twHaE6?pid=Api" alt="Smart Home Setup" class="service-img mb-3">
+                    <h5 data-translate="installations_title">Installations</h5>
+                    <p data-translate="installations_desc">Smart home setups and appliances.</p>
+                </a>
+            </div>
+            <div class="col-md-4 text-center mb-4 service-card" data-search="landscaping lawn mowing garden design tree trimming irrigation setup">
+                <a href="landscaping.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Garden Tools" class="service-img mb-3">
+                    <h5 data-translate="landscaping_title">Landscaping</h5>
+                    <p data-translate="landscaping_desc">Outdoor maintenance and garden design.</p>
+                </a>
+            </div>
+            <div class="col-md-4 text-center mb-4 service-card" data-search="pest control insect removal rodent control eco-friendly treatments inspection services prevention plans bed bug treatment termite control wildlife removal">
+                <a href="pest_control.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.mWLylib_mwibtgQWUVxCIQHaEK?pid=Api" alt="Pest Control Equipment" class="service-img mb-3">
+                    <h5 data-translate="pest_control_title">Pest Control</h5>
+                    <p data-translate="pest_control_desc">Safe removal of pests and insects.</p>
+                </a>
+            </div>
+            <div class="col-md-4 text-center mb-4 service-card" data-search="painting interior painting exterior painting wall repairs color consultations">
+                <a href="painting.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Paint Brushes" class="service-img mb-3">
+                    <h5 data-translate="painting_title">Painting</h5>
+                    <p data-translate="painting_desc">Interior and exterior painting services.</p>
+                </a>
+            </div>
+            <div class="col-md-4 text-center mb-4 service-card" data-search="hvac air conditioning repair heating system installation duct cleaning thermostat replacement ventilation maintenance energy efficiency upgrades emergency repairs system tune-ups">
+                <a href="HVAC.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.tsdMAjadIXQ5DTOWCQyfXwHaDt?pid=Api" alt="Air Conditioner Unit" class="service-img mb-3">
+                    <h5 data-translate="hvac_title">HVAC Services</h5>
+                    <p data-translate="hvac_desc">Heating, cooling, and ventilation repairs.</p>
+                </a>
+            </div>
+            <div class="col-md-4 text-center mb-4 service-card" data-search="home security alarms cameras smart locks installations monitoring">
+                <a href="security.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Security Camera" class="service-img mb-3">
+                    <h5 data-translate="security_title">Home Security</h5>
+                    <p data-translate="security_desc">Alarms, cameras, and smart lock installations.</p>
+                </a>
+            </div>
+            <div class="col-md-4 text-center mb-4 service-card" data-search="carpentry custom shelving furniture repairs cabinet installation door installation window framing deck building wood flooring installation general carpentry">
+                <a href="carpentry.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1503387837-b154d5074bd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Carpentry Tools" class="service-img mb-3">
+                    <h5 data-translate="carpentry_title">Carpentry</h5>
+                    <p data-translate="carpentry_desc">Custom woodwork and furniture repairs.</p>
+                </a>
+            </div>
+            <div class="col-md-4 text-center mb-4 service-card" data-search="moving services professional packing loading relocation assistance">
+                <a href="moving.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.XniYoFWF87XO5nYMyrwE2wHaEK?pid=Api" alt="Moving Boxes" class="service-img mb-3">
+                    <h5 data-translate="moving_title">Moving Services</h5>
+                    <p data-translate="moving_desc">Professional packing and relocation help.</p>
+                </a>
+            </div>
+            <div class="col-md-4 text-center mb-4 service-card" data-search="pool maintenance cleaning repairs upkeep">
+                <a href="pool.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.SESpjpixufN1oPmR6jaZYwHaE8?pid=Api" alt="Swimming Pool" class="service-img mb-3">
+                    <h5 data-translate="pool_title">Pool Maintenance</h5>
+                    <p data-translate="pool_desc">Cleaning and repairs for pools and spas.</p>
+                </a>
+            </div>
+            <div class="col-md-4 text-center mb-4 service-card" data-search="handyman services general fixes odd jobs maintenance">
+                <a href="handyman.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Handyman Tools" class="service-img mb-3">
+                    <h5 data-translate="handyman_title">Handyman Services</h5>
+                    <p data-translate="handyman_desc">General fixes and odd jobs.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Section on Main Page -->
+    <section id="reviews" class="container my-5 bg-light py-5">
+        <h2 class="text-center mb-4" data-translate="customer_queries">Customer Queries</h2>
+        <p class="text-center mb-4" data-translate="queries_desc">
+            Submit your query or concern and we will respond. <a href="sep-rev.html" class="btn btn-outline-primary" data-translate="view_all_queries">View All Queries</a>
+        </p>
+        <div class="row">
+            <div class="col-md-6">
+                <h4 data-translate="leave_query">Leave a Query</h4>
+                <form id="queryForm">
+                    <div class="form-group">
+                        <label for="queryEmail" data-translate="your_email">Your Email</label>
+                        <input type="email" id="queryEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="queryComment" data-translate="your_query">Your Query</label>
+                        <textarea id="queryComment" class="form-control" rows="4" placeholder="Describe your issue or question…" data-translate-placeholder="share_query" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-translate="submit_query">Submit Query</button>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <h4 data-translate="recent_queries">Recent Queries</h4>
+                <div id="queryList">
+                    <!-- Queries will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-light text-center py-3 mt-5">
+        <p>&copy; 2025 Nestlup Home Service. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ---------- Service Search Function ----------
+        const searchInput = document.getElementById("serviceSearch");
+        const clearBtn = document.getElementById("clearSearch");
+        const serviceCards = document.querySelectorAll(".service-card");
+        const noResults = document.getElementById("noResults");
+
+        function filterServices() {
+            const query = searchInput.value.trim().toLowerCase();
+            let foundAny = false;
+
+            serviceCards.forEach(card => {
+                const searchText = card.getAttribute("data-search").toLowerCase();
+                const match = searchText.includes(query);
+                if (query === "" || match) {
+                    card.style.display = "";
+                    foundAny = true;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            noResults.style.display = foundAny ? "none" : "block";
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener("input", filterServices);
+        }
+        if (clearBtn) {
+            clearBtn.addEventListener("click", () => {
+                searchInput.value = "";
+                filterServices();
+            });
+        }
+
+        //-------------------------------------query----------------
+        const queryForm = document.getElementById("queryForm");
+        const queryList = document.getElementById("queryList");
+
+        function displayQueries() {
+            const queries = JSON.parse(localStorage.getItem("queries")) || [];
+            queryList.innerHTML = "";
+            queries.slice(-3).reverse().forEach(q => {
+                const div = document.createElement("div");
+                div.classList.add("border", "rounded", "p-3", "mb-3", "bg-white");
+                div.innerHTML = `
+                    <h5>${q.email}</h5>
+                    <p>${q.comment}</p>
+                `;
+                queryList.appendChild(div);
+            });
+        }
+
+        if (queryForm) {
+            queryForm.addEventListener("submit", e => {
+                e.preventDefault();
+                const email = document.getElementById("queryEmail").value.trim();
+                const comment = document.getElementById("queryComment").value.trim();
+                if (!email || !comment) {
+                    alert("Please fill all fields");
+                    return;
+                }
+                const queries = JSON.parse(localStorage.getItem("queries")) || [];
+                queries.push({ email, comment });
+                localStorage.setItem("queries", JSON.stringify(queries));
+                queryForm.reset();
+                displayQueries();
+                alert("Thank you for your query! We will get back to you soon.");
+            });
+        }
+
+        displayQueries();
+
+        // Check if user is logged in and update navbar
+        window.addEventListener('load', function() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                const authButtons = document.querySelector('.auth-buttons');
+                authButtons.innerHTML = `
+                    <span style="color: #17a2b8; font-weight: bold; margin-right: 15px;">
+                        👤 ${user.name}
+                    </span>
+                    <a href="dashcu.html" class="btn-login">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <button onclick="logout()" class="btn-login" style="background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                `;
+            }
+        });
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

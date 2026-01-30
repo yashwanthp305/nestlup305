@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🔧 Worker Sign-Up - Nestlup Home Service</title>
+  <style>
+    /* Background Gradient and Container */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    form {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      max-width: 500px;
+      width: 100%;
+      transition: transform 0.3s ease;
+    }
+
+    form:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Titles */
+    h1 {
+      color: #2575fc;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      font-size: 2.2em;
+      gap: 10px;
+      text-shadow: 0 2px 6px rgba(37, 117, 252, 0.6);
+    }
+
+    h2.subtitle {
+      color: #555;
+      margin-top: 0;
+      margin-bottom: 30px;
+      font-weight: 500;
+      font-size: 1.2em;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    h2 {
+      color: #444;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #2575fc;
+      padding-bottom: 6px;
+    }
+
+    /* Form groups */
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+      color: #444;
+      user-select: none;
+      letter-spacing: 0.02em;
+      transition: color 0.3s ease;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    input[type="file"],
+    input[type="date"],
+    input[type="password"] {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+      font-size: 1.05em;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+      font-weight: 500;
+      color: #222;
+      outline-offset: 2px;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    select:focus,
+    input[type="file"]:focus,
+    input[type="date"]:focus,
+    input[type="password"]:focus {
+      border-color: #2575fc;
+      box-shadow: 0 0 10px rgba(37, 117, 252, 0.35);
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #aaa;
+      font-weight: 400;
+    }
+
+    /* Skills checkboxes styled as pills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      user-select: none;
+    }
+
+    .skills input[type="checkbox"] {
+      display: none;
+    }
+
+    .skills label {
+      cursor: pointer;
+      background: linear-gradient(135deg, #e0eaff, #c2d4ff);
+      border: 2px solid transparent;
+      border-radius: 25px;
+      padding: 10px 25px;
+      font-size: 0.95em;
+      font-weight: 600;
+      color: #2575fc;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 6px rgba(37,117,252,0.25);
+      text-align: center;
+      user-select: none;
+    }
+
+    .skills input[type="checkbox"]:checked + label {
+      background: #2575fc;
+      color: #fff;
+      border-color: #144ea0;
+      box-shadow: 0 4px 8px rgba(20, 78, 160, 0.65);
+      transform: scale(1.07);
+    }
+
+    .skills label:hover {
+      background: #3a8aff;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(37,117,252,0.5);
+      transform: scale(1.04);
+    }
+
+    /* Submit button */
+    button {
+      background: linear-gradient(45deg, #2575fc, #6a11cb);
+      color: white;
+      border: none;
+      padding: 18px;
+      width: 100%;
+      font-size: 1.3em;
+      font-weight: 700;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(106, 17, 203, 0.8);
+      transition: background 0.5s ease, box-shadow 0.5s ease, transform 0.35s ease;
+      user-select: none;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: linear-gradient(45deg, #44a1ff, #8b3fff);
+      box-shadow: 0 12px 30px rgba(139, 63, 255, 0.9);
+      transform: translateY(-4px);
+    }
+
+    /* Aadhar message */
+    #aadharMsg {
+      margin-top: 8px;
+      font-weight: 700;
+      height: 20px;
+      user-select: none;
+    }
+
+    /* Small text under file input */
+    #aadharHelp {
+      font-size: 0.85em;
+      color: #666;
+      margin-top: 3px;
+      user-select: none;
+    }
+
+    /* Age display style */
+    #ageDisplay {
+      margin-top: 8px;
+      font-weight: 700;
+      color: #2575fc;
+      font-size: 1.1em;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      user-select: none;
+    }
+
+    /* Age error */
+    #dobError {
+      color: red;
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
+      user-select: none;
+    }
+
+    /* Password mismatch message */
+    #passwordMsg {
+      color: red;
+      margin-top: 6px;
+      font-weight: 600;
+      display: none;
+      user-select: none;
+    }
+
+    /* Login link section */
+    .login-link {
+      text-align: center;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 2px solid #2575fc;
+      color: #666;
+      font-size: 0.95em;
+    }
+
+    .login-link a {
+      color: #2575fc;
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.3s ease;
+    }
+
+    .login-link a:hover {
+      color: #6a11cb;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <form id="signupForm" enctype="multipart/form-data" novalidate>
+    <h1>🔧 Worker Sign-Up</h1>
+    <h2 class="subtitle">Join Nestlup Home Service as a Worker</h2>
+    <section>
+      <h2>Personal Information</h2>
+      <div class="form-group">
+        <label for="name">Name *</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          required
+          autocomplete="name"
+          placeholder="Enter your full name"
+        />
+      </div>
+      <div class="form-group">
+        <label for="dob">Date of Birth *</label>
+        <input
+          type="date"
+          id="dob"
+          name="dob"
+          required
+          max=""
+          placeholder="Select your date of birth"
+        />
+        <div id="ageDisplay">Age: <span id="ageValue"></span></div>
+        <div id="dobError">Age must be at least 20 years.</div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email ID *</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="example@domain.com"
+        />
+      </div>
+      <div class="form-group">
+        <label for="mobile">Mobile Number *</label>
+        <input
+          type="tel"
+          id="mobile"
+          name="mobile"
+          pattern="[0-9]{10}"
+          required
+          placeholder="10-digit mobile number"
+        />
+      </div>
+      <div class="form-group">
+        <label for="altMobile">Alternative Mobile Number</label>
+        <input
+          type="tel"
+          id="altMobile"
+          name="altMobile"
+          pattern="[0-9]{10}"
+          placeholder="Optional 10-digit mobile number"
+        />
+      </div>
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+          placeholder="Enter your password"
+        />
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password *</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          required
+          placeholder="Confirm your password"
+        />
+        <div id="passwordMsg">Passwords do not match.</div>
+      </div>
+    </section>
+    <section>
+      <h2>Aadhar Card Upload & Verification</h2>
+      <div class="form-group">
+        <label for="aadharCard">Upload Aadhar Card (Image/PDF) *</label>
+        <input
+          type="file"
+          id="aadharCard"
+          name="aadharCard"
+          accept="image/*,application/pdf"
+          required
+          aria-describedby="aadharHelp"
+        />
+        <small id="aadharHelp">Max file size: 2MB</small>
+      </div>
+      <div class="form-group">
+        <label for="aadharNumber">Aadhar Number *</label>
+        <input
+          type="text"
+          id="aadharNumber"
+          name="aadharNumber"
+          placeholder="XXXX-XXXX-XXXX"
+          pattern="[2-9][0-9]{3}-[0-9]{4}-[0-9]{4}"
+          required
+        />
+        <div id="aadharMsg"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Skills</h2>
+      <div class="skills">
+        <input type="checkbox" id="carpentry" name="skills" value="carpentry" />
+        <label for="carpentry">Carpentry</label>
+        <input type="checkbox" id="painting" name="skills" value="painting" />
+        <label for="painting">Painting</label>
+        <input type="checkbox" id="pool_maintenance" name="skills" value="pool_maintenance" />
+        <label for="pool_maintenance">Pool Maintenance</label>
+        <input type="checkbox" id="cleaning" name="skills" value="cleaning" />
+        <label for="cleaning">Cleaning</label>
+        <input type="checkbox" id="electrical_repairs" name="skills" value="electrical_repairs" />
+        <label for="electrical_repairs">Electrical Repairs</label>
+        <input type="checkbox" id="installations" name="skills" value="installations" />
+        <label for="installations">Installations</label>
+        <input type="checkbox" id="handyman_services" name="skills" value="handyman_services" />
+        <label for="handyman_services">Handyman Services</label>
+        <input type="checkbox" id="hvac_services" name="skills" value="hvac_services" />
+        <label for="hvac_services">HVAC Services</label>
+        <input type="checkbox" id="landscaping" name="skills" value="landscaping" />
+        <label for="landscaping">Landscaping</label>
+        <input type="checkbox" id="home_security" name="skills" value="home_security" />
+        <label for="home_security">Home Security</label>
+        <input type="checkbox" id="pest_control" name="skills" value="pest_control" />
+        <label for="pest_control">Pest Control</label>
+        <input type="checkbox" id="moving_services" name="skills" value="moving_services" />
+        <label for="moving_services">Moving Services</label>
+      </div>
+    </section>
+    <button type="submit">Sign Up</button>
+
+    <div class="login-link">
+      Already have an account? <a href="login.html?role=worker">Log In</a>
+    </div>
+  </form>
+
+  <script>
+    const dobInput = document.getElementById('dob');
+    dobInput.max = new Date().toISOString().split('T')[0];
+    const ageDisplay = document.getElementById('ageDisplay');
+    const ageValue = document.getElementById('ageValue');
+    const dobError = document.getElementById('dobError');
+
+    dobInput.addEventListener('change', () => {
+      const dob = new Date(dobInput.value);
+      const today = new Date();
+
+      if (dob.toString() === 'Invalid Date') {
+        ageDisplay.style.opacity = 0;
+        ageValue.textContent = '';
+        dobError.style.display = 'none';
+        return;
+      }
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+        age--;
+      }
+      if (age >= 0) {
+        ageValue.textContent = age + ' year' + (age !== 1 ? 's' : '');
+        ageDisplay.style.opacity = 1;
+        if (age < 20) {
+          dobError.style.display = 'block';
+        } else {
+          dobError.style.display = 'none';
+        }
+      } else {
+        ageDisplay.style.opacity = 0;
+        ageValue.textContent = '';
+        dobError.style.display = 'none';
+      }
+    });
+
+    document.getElementById('aadharNumber').addEventListener('input', function (e) {
+      let value = e.target.value.replace(/\D/g, '');
+      let formatted = '';
+      for (let i = 0; i < value.length && i < 12; i++) {
+        if (i > 0 && i % 4 === 0) formatted += '-';
+        formatted += value[i];
+      }
+      e.target.value = formatted;
+    });
+
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const passwordMsg = document.getElementById('passwordMsg');
+
+    function checkPasswordsMatch() {
+      if (confirmPasswordInput.value !== passwordInput.value) {
+        passwordMsg.style.display = 'block';
+        return false;
+      }
+      passwordMsg.style.display = 'none';
+      return true;
+    }
+
+    confirmPasswordInput.addEventListener('input', checkPasswordsMatch);
+
+    document.getElementById('signupForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Validate passwords match
+      if (!checkPasswordsMatch()) {
+        confirmPasswordInput.focus();
+        return false;
+      }
+
+      // Validate age
+      if (dobError.style.display === 'block') {
+        alert('Age must be at least 20 years.');
+        dobInput.focus();
+        return false;
+      }
+
+      // Validate aadhar number
+      let aadharInput = document.getElementById('aadharNumber');
+      let aadharMsg = document.getElementById('aadharMsg');
+      let aadharPattern = /^[2-9][0-9]{3}-[0-9]{4}-[0-9]{4}$/;
+      if (!aadharPattern.test(aadharInput.value)) {
+        aadharMsg.textContent = 'Invalid Aadhar Number format.';
+        aadharMsg.style.color = 'red';
+        aadharInput.focus();
+        return false;
+      } else {
+        aadharMsg.textContent = '';
+      }
+
+      // Validate file upload
+      let fileInput = document.getElementById('aadharCard');
+      if (fileInput.files.length === 0) {
+        alert('Please upload your Aadhar card document.');
+        return false;
+      }
+      const maxFileSize = 2 * 1024 * 1024;
+      if (fileInput.files[0].size > maxFileSize) {
+        alert('Aadhar card file size exceeds 2MB limit.');
+        return false;
+      }
+
+      // Validate mobile
+      let mobile = document.getElementById('mobile');
+      if (!/^\d{10}$/.test(mobile.value)) {
+        alert('Enter a valid 10-digit mobile number.');
+        mobile.focus();
+        return false;
+      }
+
+      // Validate alternative mobile
+      let altMobile = document.getElementById('altMobile');
+      if (altMobile.value && !/^\d{10}$/.test(altMobile.value)) {
+        alert('Alternative mobile number must be 10 digits or left blank.');
+        altMobile.focus();
+        return false;
+      }
+
+      // Validate skills
+      let skills = document.querySelectorAll("input[name='skills']:checked");
+      if (skills.length === 0) {
+        alert('Please select at least one skill.');
+        return false;
+      }
+
+      // All validations passed - Save worker data
+      const workerData = {
+        name: document.getElementById('name').value,
+        dob: document.getElementById('dob').value,
+        email: document.getElementById('email').value,
+        mobile: document.getElementById('mobile').value,
+        altMobile: document.getElementById('altMobile').value,
+        password: document.getElementById('password').value,
+        aadharNumber: document.getElementById('aadharNumber').value,
+        skills: Array.from(skills).map(s => s.value),
+        registeredAt: new Date().toISOString()
+      };
+
+      // Get existing workers or create new array
+      let workers = JSON.parse(localStorage.getItem('workers') || '[]');
+
+      // Check if mobile number already exists
+      if (workers.some(w => w.mobile === workerData.mobile)) {
+        alert('This mobile number is already registered. Please login with your credentials.');
+        return false;
+      }
+
+      // Check if email already exists
+      if (workers.some(w => w.email === workerData.email)) {
+        alert('This email is already registered. Please login with your credentials.');
+        return false;
+      }
+
+      // Save new worker
+      workers.push(workerData);
+      localStorage.setItem('workers', JSON.stringify(workers));
+
+      alert('✓ Registration successful! Redirecting to login page...');
+      
+      // Redirect to worker login page after 2 seconds
+      setTimeout(() => {
+        window.location.href = 'login.html?role=worker';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
