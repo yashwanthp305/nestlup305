@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Registration - ServiceHub Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .signup-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: 600;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert.error {
+            background: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+        }
+
+        .alert.success {
+            background: #efe;
+            color: #3c3;
+            border: 1px solid #cfc;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #c33;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="file"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .approval-notice {
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .approval-notice strong {
+            color: #333;
+        }
+
+        .approval-notice p {
+            margin: 5px 0;
+        }
+
+        .password-strength {
+            font-size: 12px;
+            margin-top: 5px;
+            padding: 8px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .password-strength.weak {
+            background: #fee;
+            color: #c33;
+            display: block;
+        }
+
+        .password-strength.medium {
+            background: #fef0e6;
+            color: #f59e0b;
+            display: block;
+        }
+
+        .password-strength.strong {
+            background: #efe;
+            color: #3c3;
+            display: block;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn-cancel {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f0f0f0;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .terms {
+            font-size: 12px;
+            color: #999;
+            margin-top: 15px;
+        }
+
+        .terms a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .file-info {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #667eea;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="header">
+            <h1>🔧 Worker Registration</h1>
+            <p>Join ServiceHub Pro as a Service Provider</p>
+        </div>
+
+        <div class="form-content">
+            <div class="approval-notice">
+                <strong>📋 Admin Approval Required</strong>
+                <p>After completing this registration, an admin will review your documents and approve your account. You'll receive notification once approved.</p>
+            </div>
+
+            <div id="alert" class="alert"></div>
+
+            <form id="workerSignupForm">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3>Personal Information</h3>
+
+                    <div class="form-group">
+                        <label for="name">Full Name <span class="required">*</span></label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth <span class="required">*</span></label>
+                        <input 
+                            type="date" 
+                            id="dob" 
+                            name="dob" 
+                            required
+                        >
+                        <div id="ageWarning" style="color: #c33; font-size: 12px; margin-top: 5px; display: none;"></div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="your@email.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Mobile Number <span class="required">*</span></label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                placeholder="10-digit mobile"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="altphone">Alternative Mobile (Optional)</label>
+                        <input 
+                            type="tel" 
+                            id="altphone" 
+                            name="altphone" 
+                            placeholder="Alternative mobile number"
+                        >
+                    </div>
+                </div>
+
+                <!-- Account Credentials -->
+                <div class="form-section">
+                    <h3>Account Credentials</h3>
+
+                    <div class="form-group">
+                        <label for="password">Password <span class="required">*</span></label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Min 6 characters"
+                            required
+                            minlength="6"
+                        >
+                        <div id="strengthIndicator" class="password-strength"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            placeholder="Re-enter password"
+                            required
+                        >
+                        <div id="passwordMatch" style="font-size: 12px; margin-top: 5px; display: none;"></div>
+                    </div>
+                </div>
+
+                <!-- Document Verification -->
+                <div class="form-section">
+                    <h3>Document Verification</h3>
+
+                    <div class="form-group">
+                        <label for="aadhar">Aadhar Number <span class="required">*</span></label>
+                        <input 
+                            type="text" 
+                            id="aadhar" 
+                            name="aadhar" 
+                            placeholder="12-digit Aadhar number"
+                            maxlength="12"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- Skills Selection -->
+                <div class="form-section">
+                    <h3>Your Skills <span class="required">*</span></h3>
+                    <p style="font-size: 12px; color: #666; margin-bottom: 10px;">Select all services you can provide:</p>
+                    
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" name="skills" value="Plumbing"> Plumbing
+                        </label>
+                        <label>
+                            <input type="checkbox" name="skills" value="Electrical"> Electrical
+                        </label>
+                        <label>
+                            <input type="checkbox" name="skills" value="Carpentry"> Carpentry
+                        </label>
+                        <label>
+                            <input type="checkbox" name="skills" value="Painting"> Painting
+                        </label>
+                        <label>
+                            <input type="checkbox" name="skills" value="Cleaning"> Cleaning
+                        </label>
+                        <label>
+                            <input type="checkbox" name="skills" value="Appliance"> Appliance Repair
+                        </label>
+                        <label>
+                            <input type="checkbox" name="skills" value="HVAC"> HVAC Services
+                        </label>
+                        <label>
+                            <input type="checkbox" name="skills" value="Landscaping"> Landscaping
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Terms & Conditions -->
+                <div class="terms">
+                    <label>
+                        <input type="checkbox" id="terms" name="terms" required> 
+                        I agree to the Terms & Conditions
+                    </label>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="reset" class="btn btn-cancel" onclick="window.location.href='index.html'; return false;">Cancel</button>
+                    <button type="submit" class="btn btn-submit" id="submitBtn">Submit Registration</button>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Processing registration...</p>
+                </div>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="login-updated.html">Log In</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        console.log("Worker signup page loaded");
+
+        // Initialize auth system
+        initializeAuthSystem();
+
+        // Get form and elements
+        const form = document.getElementById('workerSignupForm');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const dobInput = document.getElementById('dob');
+        const submitBtn = document.getElementById('submitBtn');
+        const alertDiv = document.getElementById('alert');
+        const loading = document.getElementById('loading');
+
+        console.log("Form element:", form);
+        console.log("Submit button:", submitBtn);
+
+        // MAIN FORM SUBMIT EVENT LISTENER - THIS IS THE KEY FIX
+        if (form) {
+            form.addEventListener('submit', async function(e) {
+                console.log("Form submitted!");
+                e.preventDefault();
+
+                // Validation
+                const validation = validateForm();
+                if (!validation.valid) {
+                    showAlert(validation.message, 'error');
+                    return;
+                }
+
+                // Collect form data
+                const workerData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    password: document.getElementById('password').value,
+                    phone: document.getElementById('phone').value,
+                    altPhone: document.getElementById('altphone').value,
+                    dob: document.getElementById('dob').value,
+                    aadharNumber: document.getElementById('aadhar').value,
+                    skills: Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(cb => cb.value),
+                };
+
+                console.log("Worker data:", workerData);
+
+                // Show loading
+                loading.style.display = 'block';
+                submitBtn.disabled = true;
+
+                // Simulate API delay
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                // Register worker via auth.js
+                const result = registerWorker(workerData);
+
+                console.log("Registration result:", result);
+
+                loading.style.display = 'none';
+                submitBtn.disabled = false;
+
+                if (result.success) {
+                    showAlert('✓ Registration successful! Redirecting to login...', 'success');
+                    
+                    // Wait 2 seconds then redirect to login
+                    setTimeout(() => {
+                        window.location.href = 'login-updated.html';
+                    }, 2000);
+                } else {
+                    showAlert('✗ ' + result.message, 'error');
+                }
+            });
+        } else {
+            console.error("Form not found!");
+        }
+
+        // Password strength checker
+        passwordInput.addEventListener('input', function() {
+            const strength = checkPasswordStrength(this.value);
+            const indicator = document.getElementById('strengthIndicator');
+            
+            indicator.className = 'password-strength ' + strength.level;
+            indicator.textContent = '🔐 ' + strength.message;
+        });
+
+        // Password match checker
+        confirmPasswordInput.addEventListener('input', function() {
+            const match = document.getElementById('passwordMatch');
+            if (this.value && this.value !== passwordInput.value) {
+                match.style.display = 'block';
+                match.style.color = '#c33';
+                match.textContent = '✗ Passwords do not match';
+            } else if (this.value && this.value === passwordInput.value) {
+                match.style.display = 'block';
+                match.style.color = '#3c3';
+                match.textContent = '✓ Passwords match';
+            } else {
+                match.style.display = 'none';
+            }
+        });
+
+        // Date of birth validation
+        dobInput.addEventListener('change', function() {
+            const age = calculateAge(new Date(this.value));
+            const warning = document.getElementById('ageWarning');
+            
+            if (age < 20) {
+                warning.style.display = 'block';
+                warning.textContent = `⚠ You are ${age} years old. Minimum age required is 20 years.`;
+            } else {
+                warning.style.display = 'none';
+            }
+        });
+
+        // Helper functions
+        function checkPasswordStrength(password) {
+            let strength = { level: 'weak', message: 'Weak Password' };
+            
+            if (password.length >= 8) {
+                strength = { level: 'strong', message: 'Strong Password ✓' };
+            } else if (password.length >= 6) {
+                strength = { level: 'medium', message: 'Medium Password' };
+            }
+            
+            return strength;
+        }
+
+        function calculateAge(birthDate) {
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            return age;
+        }
+
+        function validateForm() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const dob = document.getElementById('dob').value;
+            const aadhar = document.getElementById('aadhar').value.trim();
+            const skills = document.querySelectorAll('input[name="skills"]:checked');
+            const terms = document.getElementById('terms').checked;
+
+            if (!name) {
+                return { valid: false, message: '❌ Please enter your name' };
+            }
+
+            if (!email || !email.includes('@')) {
+                return { valid: false, message: '❌ Please enter a valid email' };
+            }
+
+            if (!phone || phone.length < 10) {
+                return { valid: false, message: '❌ Please enter a valid phone number' };
+            }
+
+            if (password.length < 6) {
+                return { valid: false, message: '❌ Password must be at least 6 characters' };
+            }
+
+            if (password !== confirmPassword) {
+                return { valid: false, message: '❌ Passwords do not match' };
+            }
+
+            if (!dob) {
+                return { valid: false, message: '❌ Please select your date of birth' };
+            }
+
+            const age = calculateAge(new Date(dob));
+            if (age < 20) {
+                return { valid: false, message: `❌ You must be at least 20 years old (Currently ${age})` };
+            }
+
+            if (aadhar.length !== 12 || isNaN(aadhar)) {
+                return { valid: false, message: '❌ Please enter a valid 12-digit Aadhar number' };
+            }
+
+            if (skills.length === 0) {
+                return { valid: false, message: '❌ Please select at least one skill' };
+            }
+
+            if (!terms) {
+                return { valid: false, message: '❌ Please accept Terms & Conditions' };
+            }
+
+            return { valid: true };
+        }
+
+        function showAlert(message, type) {
+            alertDiv.textContent = message;
+            alertDiv.className = 'alert show ' + type;
+            alertDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Auto-hide error alerts after 5 seconds
+            if (type === 'error') {
+                setTimeout(() => {
+                    alertDiv.classList.remove('show');
+                }, 5000);
+            }
+        }
+
+        console.log("All event listeners set up successfully");
+    </script>
+</body>
+</html>

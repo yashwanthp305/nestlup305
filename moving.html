@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moving Services – Nestel UP Home Service</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; }
+        .sub-service { margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; transition: transform 0.2s; }
+        .sub-service:hover { transform: scale(1.05); }
+        .service-img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+        .price { font-weight: bold; color: #28a745; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="index.html">Nestel UP Home Service</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="booking.html">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="text-center mb-4">Moving Services</h1>
+        <p class="text-center mb-5">Reliable and professional relocation for your home or office. Choose the moving service below and book easily.</p>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="sub-service text-center">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Home Moving" class="service-img mb-3">
+                    <h5>Home Relocation</h5>
+                    <p>Complete moving service for houses and apartments—packing, transport, unpacking.</p>
+                    <p class="price">Starting at ₹2,000*</p>
+                    <a href="booking_page.html?service=Moving&sub=HomeRelocation" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="sub-service text-center">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Office Moving" class="service-img mb-3">
+                    <h5>Office Relocation</h5>
+                    <p>Moving your workspace with minimal disruption—desks, equipment, secure transport.</p>
+                    <p class="price">Starting at ₹5,000*</p>
+                    <a href="booking_page.html?service=Moving&sub=OfficeRelocation" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="sub-service text-center">
+                    <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Furniture Transport" class="service-img mb-3">
+                    <h5>Furniture & Large Item Transport</h5>
+                    <p>Transport of bulky items, special handling for furniture, pianos, safes.</p>
+                    <p class="price">Contact for quote</p>
+                    <a href="booking_page.html?service=Moving&sub=FurnitureTransport" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="sub-service text-center">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Storage & Packing" class="service-img mb-3">
+                    <h5>Packing & Storage Solutions</h5>
+                    <p>Professional packing services + short-term or long-term storage if required.</p>
+                    <p class="price">Starting at ₹1,500*</p>
+                    <a href="booking_page.html?service=Moving&sub=PackingStorage" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="sub-service text-center">
+                    <img src="https://images.unsplash.com/photo-1607082349566-187342a25b43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Inter-City Move" class="service-img mb-3">
+                    <h5>Inter-City Relocation</h5>
+                    <p>Moving between cities/states with full logistics support and safe transport.</p>
+                    <p class="price">Contact for quote</p>
+                    <a href="booking_page.html?service=Moving&sub=InterCityRelocation" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="sub-service text-center">
+                    <img src="https://images.unsplash.com/photo-1597003101326-76a3d6f4a0e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Vehicle & Bike Transport" class="service-img mb-3">
+                    <h5>Vehicle & Bike Transport</h5>
+                    <p>Safe transport of your car, bike or two-wheeler to your new location.</p>
+                    <p class="price">Starting at ₹3,000*</p>
+                    <a href="booking_page.html?service=Moving&sub=VehicleBikeTransport" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-small text-center">*Starting price estimates. Exact quote will depend on size, distance and services selected.</p>
+    </div>
+
+    <footer class="bg-light text-center py-3">
+        <p>&copy; 2023 Nestel UP Home Service. All rights reserved.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

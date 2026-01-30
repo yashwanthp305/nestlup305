@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login - ServiceHub Pro</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',sans-serif; background:linear-gradient(135deg,#667eea,#764ba2);
+       display:flex; justify-content:center; align-items:center; min-height:100vh; padding:20px; }
+.login-container { background:white; padding:36px; max-width:460px; width:100%; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.18); }
+.logo-section { text-align:center; margin-bottom:20px; }
+.logo { font-size:44px; }
+h1 { color:#333; font-size:24px; margin-top:6px; }
+.subtitle { color:#666; font-size:13px; margin-bottom:18px; }
+.role-tabs { display:flex; margin-bottom:18px; gap:6px; }
+.role-tab { flex:1; padding:10px 12px; cursor:pointer; text-align:center; border-radius:8px; background:#f6f7fb; color:#666; font-weight:600; border:1px solid transparent; }
+.role-tab.active { background: linear-gradient(90deg,#eef2ff,#f3e8ff); color:#3b3fc2; border-color:#d6d9ff; box-shadow:0 2px 6px rgba(102,126,234,0.12);}
+.form-group { margin-bottom:14px; }
+label { display:block; font-size:13px; font-weight:600; margin-bottom:6px; color:#333;}
+input[type=email], input[type=password] { width:100%; padding:11px; border-radius:8px; border:1px solid #e6e6e6; font-size:14px; }
+.btn-login { width:100%; padding:12px; margin-top:6px; border:none; border-radius:8px; background: linear-gradient(135deg,#667eea,#764ba2); color:white; font-weight:700; font-size:15px; cursor:pointer; }
+.alert { padding:12px; border-radius:8px; margin-bottom:12px; display:none; font-weight:600; }
+.alert.error { background:#fff0f0; color:#b00020; border:1px solid #facaca; }
+.alert.success { background:#f0fff4; color:#0b6623; border:1px solid #b8f5c6; }
+.alert.show { display:block; }
+.signup-link { text-align:center; margin-top:12px; font-size:14px; color:#444; }
+.signup-link a { color:#5c6cff; font-weight:700; text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="login-container" role="main">
+    <div class="logo-section">
+        <div class="logo">🚀</div>
+        <h1>ServiceHub Pro</h1>
+        <p class="subtitle">Login to continue</p>
+    </div>
+
+    <div class="role-tabs">
+        <button type="button" class="role-tab active" data-role="customer">👤 Customer</button>
+        <button type="button" class="role-tab" data-role="worker">🔧 Worker</button>
+        <button type="button" class="role-tab" data-role="admin">👑 Admin</button>
+    </div>
+
+    <div id="alert" class="alert"></div>
+
+    <form id="loginForm" novalidate>
+        <input type="hidden" id="role" name="role" value="customer">
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn-login">Login</button>
+    </form>
+
+    <div class="signup-link">
+        Don’t have an account? <a href="/signup">Sign Up</a>
+    </div>
+</div>
+
+<script>
+(() => {
+    let currentRole = "customer";
+    const roleTabs = document.querySelectorAll(".role-tab");
+    const hiddenRole = document.getElementById("role");
+    const alertDiv = document.getElementById("alert");
+
+    roleTabs.forEach(tab => {
+        tab.addEventListener("click", function () {
+            roleTabs.forEach(t => t.classList.remove("active"));
+            this.classList.add("active");
+            currentRole = this.dataset.role;
+            hiddenRole.value = currentRole;
+        });
+    });
+
+    function showAlert(msg, type="error") {
+        alertDiv.textContent = msg;
+        alertDiv.classList.add("show");
+        if(type === "error"){
+            alertDiv.classList.remove("success");
+            alertDiv.classList.add("error");
+        } else {
+            alertDiv.classList.remove("error");
+            alertDiv.classList.add("success");
+        }
+    }
+
+    const form = document.getElementById("loginForm");
+    form.addEventListener("submit", async function(e){
+        e.preventDefault();
+        showAlert("");
+
+        const formData = new FormData(form);
+        try {
+            const res = await fetch("/login", { method:"POST", body: formData });
+            const data = await res.json();
+
+            if(!data.success){
+                showAlert(data.message, "error");
+                return;
+            }
+
+            // Save role and name
+            localStorage.setItem("role", data.role);
+            localStorage.setItem("userName", data.name);
+            showAlert("✔ Login successful — redirecting...", "success");
+
+           setTimeout(()=>{
+    if(data.role === "customer") window.location.href = "/dashcu.html";
+    else if(data.role === "worker") window.location.href = "/dashboard/worker";
+    else if(data.role === "admin") window.location.href = "/dashboard/admin";
+    else window.location.href = "/dashcu.html";
+}, 500);
+
+
+        } catch(err){
+            showAlert("Server error: " + err.message, "error");
+        }
+    });
+})();
+</script>
+</body>
+</html>

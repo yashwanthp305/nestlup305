@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Reviews – Nestel IP Home Service</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body { font-family: Arial, sans-serif; }
+    .stars { color: #ffc107; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand" href="index.html">Nestel IP Home Service</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="maps.html">Locations</a></li>
+        <li class="nav-item"><a class="nav-link" href="booking.html">Book Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="container my-5">
+    <h2 class="text-center mb-4">Customer Reviews</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <h4>Leave a Review</h4>
+        <form id="reviewForm">
+          <div class="form-group">
+            <label for="reviewName">Your Name</label>
+            <input type="text" id="reviewName" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="reviewRating">Rating</label>
+            <select id="reviewRating" class="form-control" required>
+              <option value="">Select Rating</option>
+              <option value="5">★★★★★ Excellent</option>
+              <option value="4">★★★★ Very Good</option>
+              <option value="3">★★★ Good</option>
+              <option value="2">★★ Fair</option>
+              <option value="1">★ Poor</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reviewComment">Your Review</label>
+            <textarea id="reviewComment" class="form-control" rows="4" placeholder="Share your experience..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Review</button>
+        </form>
+      </div>
+      <div class="col-md-6">
+        <h4>Recent Reviews</h4>
+        <div id="reviewList">
+          <!-- Reviews will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-dark text-light text-center py-3 mt-5">
+    <p>&copy; 2025 Nestel IP Home Service. All rights reserved.</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const reviewForm = document.getElementById("reviewForm");
+    const reviewList = document.getElementById("reviewList");
+
+    function displayReviews() {
+      const reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+      reviewList.innerHTML = "";
+      reviews.slice(-3).reverse().forEach(r => {
+        const div = document.createElement("div");
+        div.classList.add("border", "rounded", "p-3", "mb-3", "bg-white");
+        div.innerHTML = `
+          <h5>${r.name} <span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span></h5>
+          <p>${r.comment}</p>
+        `;
+        reviewList.appendChild(div);
+      });
+    }
+
+    reviewForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("reviewName").value.trim();
+      const rating = parseInt(document.getElementById("reviewRating").value);
+      const comment = document.getElementById("reviewComment").value.trim();
+
+      if (!name || !rating || !comment) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      const reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+      reviews.push({ name, rating, comment });
+      localStorage.setItem("reviews", JSON.stringify(reviews));
+
+      reviewForm.reset();
+      displayReviews();
+      alert("Thank you for your review!");
+    });
+
+    displayReviews();
+  </script>
+</body>
+</html>

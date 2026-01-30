@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Service - Nestlup Home Service</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        /* ========== BASIC STYLES ========== */
+        :root {
+            --primary-color: #17a2b8;
+            --secondary-color: #138496;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+            margin-left: 8px;
+        }
+
+        /* Sidebar Dash */
+        .sidebar-dash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100vh;
+            background: linear-gradient(180deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            z-index: 1030;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            padding: 12px 0;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: white !important;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #e0e0e0 !important;
+        }
+
+        /* ========== MAIN CONTAINER ========== */
+        .booking-container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .booking-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease;
+        }
+
+        .booking-header h1 {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .booking-header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== TWO COLUMN LAYOUT ========== */
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* ========== LEFT COLUMN - BOOKING FORM ========== */
+        .booking-form-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: slideIn 0.6s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            font-size: 28px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(23, 162, 184, 0.1);
+            outline: none;
+        }
+
+        /* ========== SERVICE SELECTION ========== */
+        .service-select-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        /* ========== SUB-SERVICES DISPLAY ========== */
+        .sub-services-container {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .sub-services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .sub-service-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            background: white;
+        }
+
+        .sub-service-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(23, 162, 184, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .sub-service-card.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(23, 162, 184, 0.05);
+            box-shadow: 0 4px 12px rgba(23, 162, 184, 0.2);
+        }
+
+        .sub-service-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .sub-service-info {
+            flex: 1;
+        }
+
+        .sub-service-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .sub-service-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .sub-service-price {
+            color: var(--success-color);
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* ========== RIGHT COLUMN - INVOICE & PAYMENT ========== */
+        .invoice-payment-section {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 30px;
+            animation: slideIn 0.6s ease 0.2s backwards;
+        }
+
+        .invoice-card, .payment-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .invoice-header h3 {
+            color: var(--primary-color);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .invoice-id {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .invoice-items {
+            margin-bottom: 20px;
+        }
+
+        .invoice-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+
+        .invoice-item.selected {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .invoice-item:last-child {
+            border-bottom: none;
+        }
+
+        .invoice-item-price {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .invoice-summary {
+            background: linear-gradient(135deg, #f5f7fa 0%, #f0f0f0 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #ddd;
+            padding-top: 12px;
+            margin-top: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* ========== PAYMENT SECTION ========== */
+        .payment-methods {
+            margin-bottom: 25px;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(23, 162, 184, 0.05);
+        }
+
+        .payment-method.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(23, 162, 184, 0.1);
+        }
+
+        .payment-method input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .payment-icon {
+            font-size: 28px;
+            color: var(--primary-color);
+            width: 50px;
+        }
+
+        .payment-info h5 {
+            margin: 0;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .payment-info p {
+            margin: 3px 0 0 0;
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn-book {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-book:hover {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #0f5f6f 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(23, 162, 184, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-book:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-print-invoice {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-print-invoice:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* ========== ALERTS ========== */
+        .alert-info {
+            background-color: rgba(23, 162, 184, 0.1);
+            border: 2px solid var(--primary-color);
+            color: #333;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .alert-info i {
+            color: var(--primary-color);
+            font-size: 20px;
+            margin-top: 2px;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .booking-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .invoice-payment-section {
+                grid-template-rows: auto auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .booking-header h1 {
+                font-size: 28px;
+            }
+
+            .booking-form-section,
+            .invoice-card,
+            .payment-card {
+                padding: 25px;
+            }
+
+            .invoice-summary {
+                padding: 15px;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, var(--success-color) 0%, #20c997 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Dash -->
+    <div class="sidebar-dash"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="index.html">
+            <i class="fas fa-home"></i> Nestlup Home Service
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Booking Section -->
+    <div class="booking-container">
+        <div class="booking-header">
+            <h1><i class="fas fa-calendar-check"></i> Book Your Service</h1>
+            <p>Select services, review invoice, and complete payment</p>
+        </div>
+
+        <div id="successMessage" class="success-message">
+            <i class="fas fa-check-circle"></i> Booking submitted successfully! Invoice and payment details have been sent to your email.
+        </div>
+
+        <div class="booking-layout">
+            <!-- LEFT COLUMN - BOOKING FORM -->
+            <div class="booking-form-section">
+                <h2 class="section-title"><i class="fas fa-clipboard-list"></i> Service Selection & Details</h2>
+
+                <!-- Alert -->
+                <div class="alert-info">
+                    <i class="fas fa-info-circle"></i>
+                    <div>Select your desired service, choose sub-services, fill your details, and proceed to payment</div>
+                </div>
+
+                <!-- Service Selection -->
+                <div class="service-select-section">
+                    <label for="serviceSelect" class="form-label"><strong>Choose Service:</strong></label>
+                    <select id="serviceSelect" class="form-control">
+                        <option value="">-- Select a Service --</option>
+                        <option value="cleaning">🧹 Cleaning</option>
+                        <option value="repairs">🔧 Repairs</option>
+                        <option value="installations">💡 Installations</option>
+                        <option value="landscaping">🌿 Landscaping</option>
+                        <option value="pestControl">🐛 Pest Control</option>
+                        <option value="painting">🎨 Painting</option>
+                        <option value="hvac">❄️ HVAC Services</option>
+                        <option value="security">🔐 Home Security</option>
+                        <option value="carpentry">🪵 Carpentry</option>
+                        <option value="moving">📦 Moving Services</option>
+                        <option value="pool">🏊 Pool Maintenance</option>
+                        <option value="handyman">🛠️ Handyman Services</option>
+                    </select>
+                </div>
+
+                <!-- Sub-Services -->
+                <div class="sub-services-container">
+                    <h4 class="section-title" style="font-size: 16px;"><i class="fas fa-list"></i> Available Sub-Services</h4>
+                    <div id="subServiceList" class="sub-services-grid"></div>
+                </div>
+
+                <!-- Your Details -->
+                <div style="margin-top: 30px; padding-top: 30px; border-top: 2px solid #f0f0f0;">
+                    <h2 class="section-title"><i class="fas fa-user-circle"></i> Your Details</h2>
+                    
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" class="form-control" placeholder="your@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+91 XXXXXXXXXX" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Preferred Date *</label>
+                            <input type="date" id="date" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="time">Preferred Time *</label>
+                            <input type="time" id="time" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Service Location/Address *</label>
+                            <textarea id="location" class="form-control" rows="3" placeholder="Enter full address" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">Additional Notes</label>
+                            <textarea id="notes" class="form-control" rows="3" placeholder="Any special requests or instructions?"></textarea>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN - INVOICE & PAYMENT -->
+            <div class="invoice-payment-section">
+                <!-- INVOICE CARD -->
+                <div class="invoice-card">
+                    <div class="invoice-header">
+                        <h3><i class="fas fa-receipt"></i> Invoice</h3>
+                        <button class="btn-print-invoice" onclick="printInvoice()">
+                            <i class="fas fa-print"></i> Print
+                        </button>
+                    </div>
+
+                    <div class="invoice-id">Invoice ID: <strong>#BK2025<span id="invoiceNum">0001</span></strong></div>
+
+                    <div class="invoice-items">
+                        <div id="invoiceItemsList">
+                            <div style="color: #999; text-align: center; padding: 20px;">
+                                Select services to see invoice details
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="invoice-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (10%):</span>
+                            <span id="taxAmount">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Discount:</span>
+                            <span id="discount">-$0.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total Amount:</span>
+                            <span id="totalAmount">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div style="font-size: 12px; color: #999; margin-top: 15px; text-align: center;">
+                        <i class="fas fa-shield-alt"></i> Secure payment | Money-back guarantee
+                    </div>
+                </div>
+
+                <!-- PAYMENT CARD -->
+                <div class="payment-card">
+                    <h3 class="section-title"><i class="fas fa-credit-card"></i> Payment Method</h3>
+
+                    <div class="payment-methods">
+                        <label class="payment-method">
+                            <input type="radio" name="paymentMethod" value="credit_card" checked>
+                            <div class="payment-icon"><i class="fas fa-credit-card"></i></div>
+                            <div class="payment-info">
+                                <h5>Credit/Debit Card</h5>
+                                <p>Visa, Mastercard, Amex</p>
+                            </div>
+                        </label>
+
+                        <label class="payment-method">
+                            <input type="radio" name="paymentMethod" value="upi">
+                            <div class="payment-icon"><i class="fas fa-mobile-alt"></i></div>
+                            <div class="payment-info">
+                                <h5>UPI/Digital Wallet</h5>
+                                <p>Google Pay, PhonePe, Paytm</p>
+                            </div>
+                        </label>
+
+                        <label class="payment-method">
+                            <input type="radio" name="paymentMethod" value="bank_transfer">
+                            <div class="payment-icon"><i class="fas fa-university"></i></div>
+                            <div class="payment-info">
+                                <h5>Bank Transfer</h5>
+                                <p>Direct transfer to our account</p>
+                            </div>
+                        </label>
+
+                        <label class="payment-method">
+                            <input type="radio" name="paymentMethod" value="cash_on_site">
+                            <div class="payment-icon"><i class="fas fa-money-bill-wave"></i></div>
+                            <div class="payment-info">
+                                <h5>Cash on Site</h5>
+                                <p>Pay when service is completed</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <button class="btn-book" id="submitBtn" onclick="submitBooking()" disabled>
+                        <i class="fas fa-lock"></i> Proceed to Secure Payment
+                    </button>
+
+                    <div style="font-size: 12px; color: #999; margin-top: 15px; text-align: center;">
+                        <i class="fas fa-lock"></i> All payments are secure and encrypted
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Nestlup Home Service. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        let selectedServices = [];
+        let invoiceCounter = 1001;
+
+        // Service Database
+        const services = {
+            cleaning: [
+                { name: 'Deep Cleaning', desc: 'Comprehensive home cleaning, including hard-to-reach areas.', price: 150 },
+                { name: 'Carpet Cleaning', desc: 'Steam cleaning for carpets and upholstery.', price: 100 },
+                { name: 'Window Cleaning', desc: 'Streak-free interior and exterior service.', price: 80 },
+                { name: 'Move-In/Out Cleaning', desc: 'Thorough cleaning for transitions.', price: 200 },
+                { name: 'Kitchen Cleaning', desc: 'Degreasing and sanitizing appliances.', price: 120 },
+                { name: 'Bathroom Cleaning', desc: 'Tile scrubbing and mold removal.', price: 90 },
+                { name: 'Upholstery Cleaning', desc: 'Stain removal for furniture and curtains.', price: 110 },
+                { name: 'Post-Construction Cleaning', desc: 'Dust and debris removal after renovations.', price: 180 }
+            ],
+            repairs: [
+                { name: 'Plumbing Repairs', desc: 'Fix leaks, clogs, and pipe issues.', price: 75 },
+                { name: 'Electrical Repairs', desc: 'Wiring, outlets, and breaker fixes.', price: 85 },
+                { name: 'Appliance Repairs', desc: 'Fridges, washers, and dryers.', price: 90 },
+                { name: 'Roof Repairs', desc: 'Shingles and gutter maintenance.', price: 150 },
+                { name: 'Drywall Repairs', desc: 'Patching holes and cracks in walls.', price: 60 },
+                { name: 'Flooring Repairs', desc: 'Fixing tiles, hardwood, and laminate.', price: 100 },
+                { name: 'Door and Window Repairs', desc: 'Hinges, locks, and frames.', price: 70 },
+                { name: 'HVAC Tune-Ups', desc: 'Maintenance for heating and cooling systems.', price: 120 }
+            ],
+            installations: [
+                { name: 'Smart Home Setup', desc: 'Install smart lights, locks, and security.', price: 200 },
+                { name: 'Appliance Installation', desc: 'Install new appliances properly.', price: 150 },
+                { name: 'Flooring Installation', desc: 'Professional flooring installation.', price: 300 },
+                { name: 'Door Installation', desc: 'Install new doors and frames.', price: 180 },
+                { name: 'Cabinet Installation', desc: 'Install kitchen and bathroom cabinets.', price: 220 },
+                { name: 'Ceiling Fans', desc: 'Install ceiling fans with wiring.', price: 100 },
+                { name: 'Light Fixtures', desc: 'Install chandeliers and light fixtures.', price: 120 },
+                { name: 'Shelving Units', desc: 'Install wall-mounted shelves.', price: 80 }
+            ],
+            landscaping: [
+                { name: 'Lawn Mowing', desc: 'Regular lawn cutting and maintenance.', price: 50 },
+                { name: 'Garden Design', desc: 'Professional garden layout design.', price: 300 },
+                { name: 'Tree Trimming', desc: 'Trim and prune trees safely.', price: 120 },
+                { name: 'Irrigation Setup', desc: 'Install watering systems.', price: 250 },
+                { name: 'Mulching', desc: 'Apply mulch for moisture retention.', price: 80 },
+                { name: 'Flower Planting', desc: 'Plant seasonal flowers and shrubs.', price: 100 },
+                { name: 'Lawn Aeration', desc: 'Aerate soil for healthy grass.', price: 70 },
+                { name: 'Hardscaping', desc: 'Install patios and pathways.', price: 400 }
+            ],
+            pestControl: [
+                { name: 'Insect Removal', desc: 'Safe removal of insects.', price: 100 },
+                { name: 'Rodent Control', desc: 'Eliminate rats and mice.', price: 120 },
+                { name: 'Bed Bug Treatment', desc: 'Professional bed bug elimination.', price: 150 },
+                { name: 'Termite Control', desc: 'Protect against termites.', price: 200 },
+                { name: 'Mosquito Treatment', desc: 'Reduce mosquito population.', price: 80 },
+                { name: 'Cockroach Control', desc: 'Eliminate cockroaches effectively.', price: 90 },
+                { name: 'Spider Removal', desc: 'Remove spiders safely.', price: 60 },
+                { name: 'Wildlife Removal', desc: 'Humane removal of wildlife.', price: 250 }
+            ],
+            painting: [
+                { name: 'Interior Painting', desc: 'Professional interior wall painting.', price: 200 },
+                { name: 'Exterior Painting', desc: 'Weatherproof exterior painting.', price: 300 },
+                { name: 'Cabinet Painting', desc: 'Paint kitchen and bathroom cabinets.', price: 150 },
+                { name: 'Door Painting', desc: 'Paint doors and trim.', price: 100 },
+                { name: 'Accent Wall', desc: 'Create stylish accent walls.', price: 120 },
+                { name: 'Ceiling Painting', desc: 'Paint ceilings professionally.', price: 130 },
+                { name: 'Color Consultation', desc: 'Professional color advice.', price: 50 },
+                { name: 'Stain Removal', desc: 'Remove stains before painting.', price: 75 }
+            ],
+            hvac: [
+                { name: 'AC Installation', desc: 'Install air conditioning systems.', price: 500 },
+                { name: 'Heating Installation', desc: 'Install heating systems.', price: 450 },
+                { name: 'System Maintenance', desc: 'Regular HVAC maintenance.', price: 100 },
+                { name: 'Filter Replacement', desc: 'Replace HVAC filters.', price: 40 },
+                { name: 'Duct Cleaning', desc: 'Clean air ducts thoroughly.', price: 150 },
+                { name: 'Thermostat Setup', desc: 'Install smart thermostats.', price: 80 },
+                { name: 'Emergency Repair', desc: '24/7 emergency HVAC repair.', price: 200 },
+                { name: 'Energy Audit', desc: 'Check HVAC efficiency.', price: 75 }
+            ],
+            security: [
+                { name: 'Alarm System', desc: 'Install home alarm systems.', price: 250 },
+                { name: 'Security Cameras', desc: 'Install CCTV cameras.', price: 300 },
+                { name: 'Smart Locks', desc: 'Install smart door locks.', price: 150 },
+                { name: 'Motion Sensors', desc: 'Install motion detection sensors.', price: 100 },
+                { name: 'Glass Break Sensors', desc: 'Protect windows and doors.', price: 80 },
+                { name: 'Monitoring Service', desc: '24/7 professional monitoring.', price: 30 },
+                { name: 'Door Reinforcement', desc: 'Strengthen entry doors.', price: 120 },
+                { name: 'Safe Installation', desc: 'Install home safes.', price: 200 }
+            ],
+            carpentry: [
+                { name: 'Custom Shelving', desc: 'Build custom wall shelves.', price: 150 },
+                { name: 'Furniture Repair', desc: 'Repair wooden furniture.', price: 100 },
+                { name: 'Cabinet Installation', desc: 'Install custom cabinets.', price: 250 },
+                { name: 'Door Installation', desc: 'Install interior doors.', price: 120 },
+                { name: 'Deck Building', desc: 'Build outdoor decks.', price: 500 },
+                { name: 'Wood Flooring', desc: 'Install hardwood flooring.', price: 400 },
+                { name: 'Window Frames', desc: 'Install window frames.', price: 180 },
+                { name: 'General Carpentry', desc: 'Various carpentry services.', price: 80 }
+            ],
+            moving: [
+                { name: 'Local Moving', desc: 'Move within the city.', price: 400 },
+                { name: 'Long Distance', desc: 'Move to another state.', price: 1000 },
+                { name: 'Professional Packing', desc: 'Expert packing services.', price: 200 },
+                { name: 'Loading/Unloading', desc: 'Load and unload services.', price: 150 },
+                { name: 'Storage Service', desc: 'Temporary storage solutions.', price: 100 },
+                { name: 'Furniture Disassembly', desc: 'Take apart furniture.', price: 80 },
+                { name: 'Piano Moving', desc: 'Specialized piano moving.', price: 500 },
+                { name: 'Fragile Items', desc: 'Handle fragile items safely.', price: 120 }
+            ],
+            pool: [
+                { name: 'Pool Cleaning', desc: 'Regular pool cleaning.', price: 75 },
+                { name: 'Maintenance Plan', desc: 'Weekly maintenance plan.', price: 50 },
+                { name: 'Chemical Balance', desc: 'Balance pool chemicals.', price: 40 },
+                { name: 'Filter Cleaning', desc: 'Clean pool filters.', price: 60 },
+                { name: 'Tile Scrubbing', desc: 'Scrub pool tiles.', price: 50 },
+                { name: 'Drain Cleaning', desc: 'Clean pool drains.', price: 70 },
+                { name: 'Equipment Repair', desc: 'Repair pool equipment.', price: 100 },
+                { name: 'Water Testing', desc: 'Test water quality.', price: 30 }
+            ],
+            handyman: [
+                { name: 'General Fixes', desc: 'Various household fixes.', price: 60 },
+                { name: 'Picture Hanging', desc: 'Hang pictures and mirrors.', price: 40 },
+                { name: 'Caulking', desc: 'Seal cracks and gaps.', price: 50 },
+                { name: 'Weatherstripping', desc: 'Seal drafty doors/windows.', price: 45 },
+                { name: 'Gutter Cleaning', desc: 'Clean gutters and downspouts.', price: 80 },
+                { name: 'Fence Repair', desc: 'Repair fences.', price: 100 },
+                { name: 'Gate Installation', desc: 'Install gates.', price: 150 },
+                { name: 'Odd Jobs', desc: 'Various odd jobs.', price: 50 }
+            ]
+        };
+
+        // Service Selection
+        document.getElementById('serviceSelect').addEventListener('change', function() {
+            const service = this.value;
+            if (service) {
+                showSubServices(service);
+                document.querySelector('.sub-services-container').style.display = 'block';
+            } else {
+                document.querySelector('.sub-services-container').style.display = 'none';
+            }
+        });
+
+        function showSubServices(service) {
+            const list = document.getElementById('subServiceList');
+            list.innerHTML = '';
+            
+            if (!services[service]) return;
+
+            services[service].forEach((sub, index) => {
+                list.innerHTML += `
+                    <div class="sub-service-card" data-service="${service}" data-index="${index}" onclick="toggleService(this)">
+                        <div class="sub-service-info">
+                            <div class="sub-service-name">${sub.name}</div>
+                            <div class="sub-service-desc">${sub.desc}</div>
+                            <div class="sub-service-price">$${sub.price}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function toggleService(element) {
+            element.classList.toggle('selected');
+            updateSelectedServices();
+            updateInvoice();
+            validateForm();
+        }
+
+        function updateSelectedServices() {
+            selectedServices = [];
+            document.querySelectorAll('.sub-service-card.selected').forEach(card => {
+                const service = card.getAttribute('data-service');
+                const index = parseInt(card.getAttribute('data-index'));
+                const sub = services[service][index];
+                selectedServices.push({ ...sub, service });
+            });
+        }
+
+        function updateInvoice() {
+            const itemsList = document.getElementById('invoiceItemsList');
+            
+            if (selectedServices.length === 0) {
+                itemsList.innerHTML = '<div style="color: #999; text-align: center; padding: 20px;">Select services to see invoice details</div>';
+                document.getElementById('subtotal').textContent = '$0.00';
+                document.getElementById('taxAmount').textContent = '$0.00';
+                document.getElementById('discount').textContent = '-$0.00';
+                document.getElementById('totalAmount').textContent = '$0.00';
+                return;
+            }
+
+            itemsList.innerHTML = selectedServices.map((sub, idx) => `
+                <div class="invoice-item selected">
+                    <span>${idx + 1}. ${sub.name}</span>
+                    <span class="invoice-item-price">$${sub.price}</span>
+                </div>
+            `).join('');
+
+            const subtotal = selectedServices.reduce((acc, s) => acc + s.price, 0);
+            const tax = subtotal * 0.10;
+            const discount = subtotal > 500 ? subtotal * 0.05 : 0;
+            const total = subtotal + tax - discount;
+
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('taxAmount').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('discount').textContent = `-$${discount.toFixed(2)}`;
+            document.getElementById('totalAmount').textContent = `$${total.toFixed(2)}`;
+            document.getElementById('invoiceNum').textContent = invoiceCounter.toString();
+        }
+
+        function validateForm() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const location = document.getElementById('location').value.trim();
+            const hasServices = selectedServices.length > 0;
+
+            const isValid = name && email && phone && date && time && location && hasServices;
+            document.getElementById('submitBtn').disabled = !isValid;
+        }
+
+        // Form input listeners
+        ['name', 'email', 'phone', 'date', 'time', 'location'].forEach(id => {
+            document.getElementById(id).addEventListener('input', validateForm);
+            document.getElementById(id).addEventListener('change', validateForm);
+        });
+
+        // Payment method selection
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.payment-method').forEach(method => {
+                    method.classList.remove('selected');
+                });
+                this.closest('.payment-method').classList.add('selected');
+            });
+        });
+
+        // Set first payment method as selected
+        document.querySelector('.payment-method').classList.add('selected');
+
+        function printInvoice() {
+            const invoiceContent = `
+                <h2>Invoice #BK2025${invoiceCounter}</h2>
+                <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+                <p><strong>Customer:</strong> ${document.getElementById('name').value}</p>
+                <p><strong>Email:</strong> ${document.getElementById('email').value}</p>
+                <p><strong>Phone:</strong> ${document.getElementById('phone').value}</p>
+                <hr>
+                <h3>Services</h3>
+                <ul>
+                    ${selectedServices.map(s => `<li>${s.name} - $${s.price}</li>`).join('')}
+                </ul>
+                <hr>
+                <p><strong>Total Amount:</strong> ${document.getElementById('totalAmount').textContent}</p>
+            `;
+            const printWindow = window.open('', 'PRINT', 'height=600,width=800');
+            printWindow.document.write(invoiceContent);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function submitBooking() {
+            if (!validateForm()) {
+                alert('Please fill all required fields and select at least one service.');
+                return;
+            }
+
+            const bookingData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                location: document.getElementById('location').value,
+                notes: document.getElementById('notes').value,
+                services: selectedServices,
+                totalAmount: document.getElementById('totalAmount').textContent,
+                paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
+                invoiceNo: `BK2025${invoiceCounter}`
+            };
+
+            // Save to localStorage
+            let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+            bookings.push(bookingData);
+            localStorage.setItem('bookings', JSON.stringify(bookings));
+
+            // Show success message
+            document.getElementById('successMessage').classList.add('show');
+
+            // Reset form
+            setTimeout(() => {
+                document.getElementById('bookingForm').reset();
+                selectedServices = [];
+                document.querySelectorAll('.sub-service-card').forEach(card => card.classList.remove('selected'));
+                updateInvoice();
+                invoiceCounter++;
+                document.getElementById('successMessage').classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize invoice
+        updateInvoice();
+    </script>
+</body>
+</html>

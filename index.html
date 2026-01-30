@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nestlup - Home Services</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        /* ========== BASIC STYLES ========== */
+        :root {
+            --primary-color: #17a2b8;
+            --secondary-color: #138496;
+            --danger-color: #dc3545;
+        }
+
+        /* Sidebar Dash */
+       /* ✅ FIX: SIDEBAR-DASH */
+.sidebar-dash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 100vh;
+    background: linear-gradient(180deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    z-index: 1030;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+/* ✅ FIXED: HERO SECTION CSS */
+.hero {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    height: 500px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+/* Dark overlay for better text readability */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: bold;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+    margin-bottom: 15px;
+    animation: slideDown 0.8s ease;
+}
+
+.hero p {
+    font-size: 20px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 30px;
+    animation: slideUp 0.8s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ✅ RESPONSIVE */
+@media (max-width: 768px) {
+    .hero {
+        height: 350px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .hero {
+        height: 300px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .hero p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+}
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin-left: 8px;
+            background-color: #f5f7fa;
+        }
+
+        /* ========== NAVBAR STYLES ========== */
+        .navbar {
+            background-color: #f8f9fa;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 12px 0;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color) !important;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            color: #333 !important;
+            margin: 0 10px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border: none;
+            color: white;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #0f5f6f 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(23, 162, 184, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-signup {
+            background: #ffffff;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-signup:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(23, 162, 184, 0.3);
+            text-decoration: none;
+        }
+
+        /* ========== PREMIUM GLASSMORPHISM SEARCH ========== */
+        .search-container.premium {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 50px 20px;
+            margin: 30px 20px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .search-container.premium::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .search-container.premium::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            filter: blur(30px);
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .search-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .search-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .search-header h3 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .search-header p {
+            font-size: 15px;
+            opacity: 0.95;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+
+        .search-box-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.6s ease 0.1s backwards;
+        }
+
+        .search-box {
+            flex: 1;
+            position: relative;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            transition: all 0.3s ease;
+        }
+
+        .search-box:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.5);
+        }
+
+        .search-box:focus-within {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px 0 rgba(31, 38, 135, 0.6);
+        }
+
+        .search-icon {
+            color: white;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            outline: none;
+            flex: 1;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-suggestions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .suggestion-tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .suggestion-tag:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.05);
+        }
+
+        .btn-clear {
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-clear.show {
+            display: flex;
+        }
+
+        .btn-clear:hover {
+            background: #f0f0f0;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .search-filters-premium {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.6s ease 0.2s backwards;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: white;
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: white;
+            color: #667eea;
+            border-color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-results-premium {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 15px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            text-align: center;
+            animation: fadeInUp 0.6s ease 0.3s backwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 400px;
+            color: white;
+            text-align: center;
+            padding-top: 150px;
+            animation: slideshow 12s infinite;
+            margin-top: 20px;
+        }
+
+        @keyframes slideshow {
+            0% { background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); }
+            25% { background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); }
+            50% { background-image: url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); }
+            75% { background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); }
+            100% { background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); }
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        /* ========== SERVICES SECTION ========== */
+        .service-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .service-card {
+            transition: transform 0.2s;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .service-card h5 {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            padding: 40px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .auth-buttons {
+                flex-direction: column;
+                gap: 8px;
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .btn-login, .btn-signup {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search-header h3 {
+                font-size: 24px;
+            }
+
+            .search-box-wrapper {
+                flex-direction: column;
+            }
+
+            .btn-clear {
+                width: 40px;
+                height: 40px;
+            }
+
+            .search-filters-premium {
+                gap: 8px;
+            }
+
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+
+            .hero {
+                height: 250px;
+                padding-top: 80px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+        }
+        /* ========== FOOTER STYLES ========== */
+    .footer {
+        background-color: #f5f5f5;
+        border-top: 1px solid #e0e0e0;
+        margin-top: 80px;
+        padding: 60px 0 20px;
+    }
+
+    .footer-content {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* Footer Top - 4 Columns */
+    .footer-top {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 50px;
+        margin-bottom: 50px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .footer-column {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .footer-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 20px;
+        letter-spacing: -0.3px;
+    }
+
+    .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer-links li {
+        margin-bottom: 12px;
+    }
+
+    .footer-links a {
+        color: #666;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 400;
+        transition: all 0.3s ease;
+    }
+
+    .footer-links a:hover {
+        color: #17a2b8;
+        padding-left: 5px;
+    }
+
+    /* Social Links */
+    .social-links {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        border: 2px solid #ddd;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #666;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .social-icon:hover {
+        border-color: #17a2b8;
+        color: #17a2b8;
+        transform: translateY(-3px);
+    }
+
+    /* App Downloads */
+    .app-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 12px;
+    }
+
+    .app-downloads {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .app-button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        background: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .app-button:hover {
+        border-color: #17a2b8;
+        background: linear-gradient(135deg, #f9f9f9 0%, #f5f5f5 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(23, 162, 184, 0.15);
+    }
+
+    .app-button i {
+        font-size: 20px;
+        color: #333;
+    }
+
+    .app-button span {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+    }
+
+    .app-button small {
+        font-size: 11px;
+        color: #999;
+        font-weight: 400;
+    }
+
+    .app-button strong {
+        font-size: 13px;
+        color: #1a1a1a;
+        font-weight: 600;
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+        background: white;
+        padding: 25px 0;
+        border-top: 1px solid #e0e0e0;
+    }
+
+    .footer-bottom-content {
+        text-align: center;
+    }
+
+    .footer-date {
+        font-size: 12px;
+        color: #999;
+        margin-bottom: 8px;
+    }
+
+    .footer-copyright {
+        font-size: 12px;
+        color: #666;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .footer-top {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .footer {
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+
+        .footer-top {
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-title {
+            margin-bottom: 15px;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+        }
+
+        .social-links {
+            gap: 10px;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            font-size: 14px;
+        }
+
+        .app-button {
+            padding: 8px 12px;
+        }
+
+        .app-button i {
+            font-size: 18px;
+        }
+
+        .app-button small {
+            font-size: 10px;
+        }
+
+        .app-button strong {
+            font-size: 12px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .footer-top {
+            gap: 20px;
+        }
+
+        .footer-title {
+            font-size: 14px;
+        }
+
+        .footer-links a {
+            font-size: 12px;
+        }
+
+        .footer-copyright {
+            font-size: 11px;
+        }
+    }
+
+    /* Container and section */
+section {
+    background-color: #f9faff;
+    padding: 30px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Form container and headings */
+h4 {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* Form styling */
+form#queryForm {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease;
+}
+
+form#queryForm:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border: 2px solid #dce3e8;
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+    resize: vertical;
+    font-family: inherit;
+}
+
+input[type="email"]:focus,
+textarea:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.3);
+}
+
+textarea::placeholder {
+    color: #aab7c4;
+}
+
+/* ✅ FIXED: CUSTOMER QUERIES SECTION CSS */
+.queries-section {
+    background-color: #f9faff;
+    padding: 60px 20px;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}
+
+.queries-section h2 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    letter-spacing: -0.5px;
+}
+
+.queries-subtitle {
+    text-align: center;
+    font-size: 18px;
+    color: #555e6c;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+.queries-section h4 {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+/* Form styling */
+form#queryForm {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease;
+}
+
+form#queryForm:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 8px;
+    font-size: 14px;
+    text-transform: capitalize;
+}
+
+.form-control {
+    border: 2px solid #dce3e8;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.form-control:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.form-control::placeholder {
+    color: #aab7c4;
+}
+
+ Query list container */
+#queryList {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+#queryList::-webkit-scrollbar {
+    width: 6px;
+}
+
+#queryList::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#queryList::-webkit-scrollbar-thumb {
+    background: #3498db;
+    border-radius: 10px;
+}
+
+#queryList::-webkit-scrollbar-thumb:hover {
+    background: #2980b9;
+}
+
+/* Individual query item */
+#queryList > div {
+    border: 1px solid #e1e8f0;
+    background-color: #fafafa;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 15px;
+    transition: all 0.25s ease;
+    border-left: 4px solid #3498db;
+}
+
+#queryList > div:hover {
+    background-color: #eaf2fb;
+    border-left-color: #2980b9;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.15);
+}
+
+#queryList h5 {
+    margin: 0 0 8px 0;
+    font-weight: 700;
+    font-size: 14px;
+    color: #2c3e50;
+    word-break: break-word;
+}
+
+#queryList p {
+    margin: 0;
+    color: #555e6c;
+    font-size: 13px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: 1.5;
+}
+
+/* ✅ RESPONSIVE */
+@media (max-width: 768px) {
+    .queries-section {
+        padding: 40px 20px;
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .queries-section h2 {
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+
+    .queries-subtitle {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+
+    .queries-section h4 {
+        font-size: 16px;
+        margin-top: 20px;
+        margin-bottom: 15px;
+    }
+
+    form#queryForm {
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+
+    #queryList {
+        max-height: 350px;
+        padding: 15px;
+    }
+
+    #queryList > div {
+        padding: 12px 15px;
+        margin-bottom: 12px;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .queries-section {
+        padding: 30px 15px;
+        margin-top: 30px;
+        margin-bottom: 30px;
+    }
+
+    .queries-section h2 {
+        font-size: 24px;
+    }
+
+    .queries-subtitle {
+        font-size: 14px;
+    }
+
+    .queries-section h4 {
+        font-size: 15px;
+    }
+
+    form#queryForm {
+        padding: 15px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-control {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    #queryList {
+        max-height: 300px;
+        padding: 12px;
+    }
+
+    #queryList > div {
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        border-left: 3px solid #3498db;
+    }
+
+    #queryList h5 {
+        font-size: 13px;
+    }
+
+    #queryList p {
+        font-size: 12px;
+    }
+}
+
+/* Responsive layout tweaks */
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+    }
+
+    .col-md-6 {
+        max-width: 100%;
+        margin-bottom: 25px;
+    }
+}
+
+/*know more*/
+    .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        h2 {
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #34495e;
+        }
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+            color: #555e6c;
+        }
+
+        /* ==== Card grid ==== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+            gap: 2rem;
+        }
+
+        /* ==== Individual cards ==== */
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+        }
+
+        /* ==== Image with animation ==== */
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* ==== Card content ==== */
+        .card-content {
+            padding: 1rem 1.5rem 2rem 1.5rem;
+        }
+        .card-content h3 {
+            margin: 0 0 0.8rem 0;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        /* ==== Animated button ==== */
+        .btn-learn-more {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background-color: #3498db;
+            color: white;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 4px 9px rgba(52, 152, 219, 0.6);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .btn-learn-more:hover {
+            background-color: #2980b9;
+            box-shadow: 0 6px 15px rgba(41, 128, 185, 0.8);
+        }
+
+        /* ==== Additional animations ====
+        Example: fade in when cards scroll into view */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+            will-change: opacity, transform;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* know more and full */
+        .carousel {
+      width: 100%; max-width: 1200px; height: 300px;
+      position: relative; overflow: hidden; border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .img-wrap {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    .img-wrap img {
+      flex: 0 0 100%; /* Ensures each slide equals container width */
+      width: 100%;
+      height: 100%; object-fit: cover;
+    }
+    .controls {
+      position: absolute; top: 50%; width: 100%; transform: translateY(-50%);
+      display: flex; justify-content: space-between; pointer-events: none;
+    }
+
+    .btn:hover { background: rgba(0,0,0,0.8); }
+    .btn:focus { outline: 2px solid yellow; }
+
+    
+
+
+/* ========== UNIFIED BUTTON STYLING ========== */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    outline: none;
+    line-height: 1.5;
+}
+
+/* ========== PRIMARY BUTTON (Book Now) ========== */
+.btn-primary {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #1f5a89 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.5);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 10px rgba(52, 152, 219, 0.4);
+}
+
+/* ========== SECONDARY BUTTON (View Locations on Map) ========== */
+.btn-secondary {
+    background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #229954 0%, #1a7a43 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(39, 174, 96, 0.5);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-secondary:active {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 10px rgba(39, 174, 96, 0.4);
+}
+
+/* ========== OUTLINE BUTTON (View All Queries) ========== */
+.btn-outline-primary {
+    background-color: transparent;
+    border: 2.5px solid #3498db;
+    color: #3498db;
+    font-weight: 600;
+    padding: 10px 25px;
+}
+
+.btn-outline-primary:hover {
+    background-color: #3498db;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+    text-decoration: none;
+}
+
+.btn-outline-primary:active {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 10px rgba(52, 152, 219, 0.3);
+}
+
+/* ========== BLOCK BUTTON (Submit Query) ========== */
+.btn-block {
+    display: block !important;
+    width: 100%;
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    z-index: 100 !important;
+    position: relative;
+}
+
+.btn-block.btn-primary {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.btn-block.btn-primary:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #1f5a89 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.5);
+    color: white;
+}
+
+/* ========== RESPONSIVE BUTTON SIZING ========== */
+@media (max-width: 768px) {
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .btn-block {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    .btn-outline-primary {
+        padding: 9px 18px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    .btn-block {
+        padding: 11px 15px;
+        font-size: 13px;
+    }
+}
+
+/* ========== BUTTON STATES ========== */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn:disabled:hover {
+    box-shadow: none;
+    transform: none !important;
+}
+</style>
+</head>
+<body>
+    <!-- Left Sidebar Dash -->
+    <div class="sidebar-dash"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-home"></i> Nestlup - Home Services
+        </a>
+
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#services">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="booking_page.html">Book Now</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-toggle="dropdown">
+                        Language
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="languageDropdown">
+                        <a class="dropdown-item" href="#">English</a>
+                        <a class="dropdown-item" href="#">தமிழ் (Tamil)</a>
+                        <a class="dropdown-item" href="#">తెలుగు (Telugu)</a>
+                        <a class="dropdown-item" href="#">ಕನ್ನಡ (Kannada)</a>
+                        <a class="dropdown-item" href="#">हिन्दी (Hindi)</a>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Auth Buttons -->
+            <div class="auth-buttons ml-auto">
+                <a href="/login" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+                <a href="/signup" class="btn-signup">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Premium Search Bar -->
+    <div class="search-container premium">
+        <div class="search-wrapper">
+            <div class="search-header">
+                <h3><i class="fas fa-search"></i> Find Your Service</h3>
+                <p>Explore our wide range of home services</p>
+            </div>
+
+            <div class="search-box-wrapper">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input
+                        type="text"
+                        id="serviceSearch"
+                        class="search-input"
+                        placeholder="Type service name... cleaning, repair, painting"
+                        autocomplete="off">
+                    <div class="search-suggestions">
+                        <span class="suggestion-tag" onclick="searchService('cleaning')">Cleaning</span>
+                        <span class="suggestion-tag" onclick="searchService('repairs')">Repairs</span>
+                        <span class="suggestion-tag" onclick="searchService('painting')">Painting</span>
+                    </div>
+                </div>
+                <button id="clearSearch" class="btn-clear">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="search-filters-premium">
+                <button class="filter-btn active" onclick="filterByCategory('all')"><i class="fas fa-star"></i> All Services</button>
+                <button class="filter-btn" onclick="filterByCategory('cleaning')"><i class="fas fa-broom"></i> Cleaning</button>
+                <button class="filter-btn" onclick="filterByCategory('repair')"><i class="fas fa-wrench"></i> Repairs</button>
+                <button class="filter-btn" onclick="filterByCategory('painting')"><i class="fas fa-paint-brush"></i> Painting</button>
+                <button class="filter-btn" onclick="filterByCategory('landscaping')"><i class="fas fa-leaf"></i> Landscaping</button>
+            </div>
+
+            <div class="search-results-premium">
+                <p id="resultInfo">Start typing to search...</p>
+            </div>
+        </div>
+    </div>
+
+  <!-- ✅ FIXED: HERO SECTION WITH BETTER TEXT LAYOUT -->
+<section class="hero" style="background-image: url('https://images.unsplash.com/photo-1558618666e09-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');">
+    <div class="hero-content">
+        <h1>Welcome to Nestlup</h1>
+        <p>Your trusted partner for all home needs.</p>
+        <div class="hero-buttons">
+            <a href="booking_page.html" class="btn btn-primary">Book </a>
+            <a href="sep-map.html" class="btn btn-secondary">View Locations on Map</a>
+        </div>
+    </div>
+</section>
+
+
+
+    <!-- Services Section -->
+    <section id="services" class="container my-5">
+        <h2 class="text-center mb-4">Our Services</h2>
+
+        <div id="noResults" class="no-results">No services found. Try a different search term.</div>
+
+        <div class="row" id="servicesGrid">
+            <div class="col-md-4 text-center mb-4 service-card" data-category="cleaning" data-search="cleaning deep cleaning carpet cleaning window cleaning move-in/out cleaning kitchen cleaning bathroom cleaning upholstery cleaning post-construction cleaning">
+                <a href="cleaning.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Cleaning" class="service-img mb-3">
+                    <h5>Cleaning</h5>
+                    <p>Professional cleaning for homes and offices.</p>
+                </a>
+            </div>
+
+            <div class="col-md-4 text-center mb-4 service-card" data-category="repair" data-search="repairs plumbing repairs electrical repairs appliance repairs roof repairs drywall repairs flooring repairs door repairs hvac tune-ups">
+                <a href="electrical.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Repairs" class="service-img mb-3">
+                    <h5>Electrical Repairs</h5>
+                    <p>Expert electrical, and more.</p>
+                </a>
+            </div>
+
+            <div class="col-md-4 text-center mb-4 service-card" data-category="install" data-search="installations smart home setup appliance installation flooring installation fixture installation">
+                <a href="installation.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.2jT6YyKCsawHrNKBXZM9twHaE6?pid=Api" alt="Installation" class="service-img mb-3">
+                    <h5>Installations</h5>
+                    <p>Smart home setups and appliances.</p>
+                </a>
+            </div>
+
+            <div class="col-md-4 text-center mb-4 service-card" data-category="landscaping" data-search="landscaping lawn mowing garden design tree trimming irrigation setup">
+                <a href="landscaping.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Landscaping" class="service-img mb-3">
+                    <h5>Landscaping</h5>
+                    <p>Outdoor maintenance and garden design.</p>
+                </a>
+            </div>
+
+            <div class="col-md-4 text-center mb-4 service-card" data-category="cleaning" data-search="pest control insect removal rodent control eco-friendly treatments inspection services prevention plans bed bug treatment termite control wildlife removal">
+                <a href="pest_control.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.mWLylib_mwibtgQWUVxCIQHaEK?pid=Api" alt="Pest Control" class="service-img mb-3">
+                    <h5>Pest Control</h5>
+                    <p>Safe removal of pests and insects.</p>
+                </a>
+            </div>
+
+            <div class="col-md-4 text-center mb-4 service-card" data-category="painting" data-search="painting interior painting exterior painting wall repairs color consultations">
+                <a href="painting.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Painting" class="service-img mb-3">
+                    <h5>Painting</h5>
+                    <p>Interior and exterior painting services.</p>
+                </a>
+            </div>
+
+            <div class="col-md-4 text-center mb-4 service-card" data-category="repair" data-search="hvac air conditioning repair heating system installation duct cleaning thermostat replacement ventilation maintenance energy efficiency upgrades emergency repairs system tune-ups">
+                <a href="HVAC.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.tsdMAjadIXQ5DTOWCQyfXwHaDt?pid=Api" alt="HVAC" class="service-img mb-3">
+                    <h5>HVAC Services</h5>
+                    <p>Heating, cooling, and ventilation repairs.</p>
+                </a>
+            </div>
+
+            <div class="col-md-4 text-center mb-4 service-card" data-category="security" data-search="home security alarms cameras smart locks installations monitoring">
+                <a href="security.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Security" class="service-img mb-3">
+                    <h5>Home Security</h5>
+                    <p>Alarms, cameras, and smart lock installations.</p>
+                </a>
+            </div>
+
+            <div class="col-md-4 text-center mb-4 service-card" data-category="repair" data-search="carpentry custom shelving furniture repairs cabinet installation door installation window framing deck building wood flooring installation general carpentry">
+                <a href="carpentry.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1503387837-b154d5074bd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Carpentry" class="service-img mb-3">
+                    <h5>Carpentry</h5>
+                    <p>Custom woodwork and furniture repairs.</p>
+                </a>
+            </div>
+
+            <div class="col-md-4 text-center mb-4 service-card" data-category="moving" data-search="moving services professional packing loading relocation assistance">
+                <a href="moving.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.XniYoFWF87XO5nYMyrwE2wHaEK?pid=Api" alt="Moving" class="service-img mb-3">
+                    <h5>Moving Services</h5>
+                    <p>Professional packing and relocation help.</p>
+                </a>
+            </div>
+
+            <div class="col-md-4 text-center mb-4 service-card" data-category="cleaning" data-search="pool maintenance cleaning repairs upkeep">
+                <a href="pool.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.SESpjpixufN1oPmR6jaZYwHaE8?pid=Api" alt="Pool" class="service-img mb-3">
+                    <h5>Pool Maintenance</h5>
+                    <p>Cleaning and repairs for pools and spas.</p>
+                </a>
+            </div>
+
+            <div class="col-md-4 text-center mb-4 service-card" data-category="repair" data-search="handyman services general fixes odd jobs maintenance">
+                <a href="handyman.html" style="text-decoration: none; color: inherit;">
+                    <img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Handyman" class="service-img mb-3">
+                    <h5>Handyman Services</h5>
+                    <p>General fixes and odd jobs.</p>
+                </a>
+            </div>
+        </div>
+  </section>
+
+  <!--slide */---> 
+  <center>  <div class="carousel" aria-label="Image carousel">
+    <div class="img-wrap">
+      <img src="https://th.bing.com/th/id/OIP.cAPIPBLfqjDPBx6Jwf1TTwAAAA?w=261&h=142&c=7&r=0&o=7&pid=1.7&rm=3" height=300 width=1200  alt="Deep Cleaning " />
+      <img src="https://th.bing.com/th/id/OIP.WjQFfTIecruKO8yjDf5dhgHaEH?w=312&h=180&c=7&r=0&o=7&pid=1.7&rm=3" height=300 width=1200 alt="Appliance  Repair" />
+      <img src="https://th.bing.com/th/id/OIP.VtfRKGhfxcHfZN10rAibHwHaE8?w=274&h=183&c=7&r=0&o=7&pid=1.7&rm=3" height=300 width=1200 alt=" Plumbing work " />
+    </div>
+    <div class="controls">
+      <button class="btn prev" aria-label="Previous slide">‹</button>
+      <button class="btn next" aria-label="Next slide">›</button>
+    </div>
+</div></center>
+
+    
+    <section class="container">
+        <h2>Know About More</h2>
+        <div class="grid">
+            <!-- Card example 1 -->
+            <article class="card fade-in">
+                <img src=" https://th.bing.com/th/id/OIP.Ce6DBCmKSYjozkeWBqM03QHaE8?w=262&h=180&c=7&r=0&o=7&pid=1.7&rm=3"  alt="Topic 1 Image"/>
+                <div class="card-content">
+                    <h3>Land Scaping </h3>
+                    <p>Landscaping is the art and practice of designing and modifying outdoor spaces by arranging plants, terrain, and structures to enhance the aesthetic and functional appeal of an area.</p>
+                    <a href="landscaping.html" class="btn-learn-more">Know More</a>
+                </div>
+            </article>
+            <!-- Card example 2 -->
+            <article class="card fade-in">
+                <img src="https://th.bing.com/th/id/OIP.ejY6xIxKEaPtRjJkqR35HgHaD1?w=331&h=179&c=7&r=0&o=7&pid=1.7&rm=3" alt="Topic 2 Image" />
+                <div class="card-content">
+                    <h3>Pool Maintenance</h3>
+                    <p>Swimming pool cleaning is the regular process of removing debris, scrubbing surfaces, vacuuming, maintaining filtration, and balancing chemicals to ensure clean, safe, and clear water for swimming</p>
+                    <a href="pool.html" class="btn-learn-more">Know More</a>
+                </div>
+            </article>
+            <!-- Add more cards similarly -->
+        </div>
+    </section>
+
+       </p>
+      <!-- ✅ FIXED: CUSTOMER QUERIES SECTION -->
+<section id="reviews" class="queries-section">
+    <div class="container">
+        <h2>Customer Queries</h2>
+        <p class="queries-subtitle">Submit your query or concern and we will respond.</p>
+        <a href="sep-rev.html" class="btn btn-outline-primary mb-4">View All Queries</a>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <h4>Leave a Query</h4>
+                <form id="queryForm">
+                    <div class="form-group">
+                        <label for="queryEmail">Your Email</label>
+                        <input type="email" id="queryEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="queryComment">Your Query</label>
+                        <textarea id="queryComment" class="form-control" rows="4" placeholder="Describe your issue or question..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Submit Query</button>
+                </form>
+            </div>
+            
+            <div class="col-md-6">
+                <h4>Recent Queries</h4>
+                <div id="queryList">
+                    <!-- Queries will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    </section><!-- Customer Queries Section -->
+    <section id="reviews" class="container my-5 bg-light py-5">
+        <h2 class="text-center mb-4">Customer Queries</h2>
+        <p class="text-center mb-4">
+            Submit your query or concern and we will respond. <a href="sep-rev.html" class="btn btn-outline-primary">View All Queries</a>
+     
+
+    <!-- Footer -->
+    <footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <!-- Footer Top Section -->
+            <div class="footer-top">
+                <div class="footer-column">
+                    <h3 class="footer-title">Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">About us</a></li>
+                        <li><a href="#investors">Investor Relations</a></li>
+                        <li><a href="#terms">Terms & conditions</a></li>
+                        <li><a href="#privacy">Privacy policy</a></li>
+                        <li><a href="#discrimination">Anti-discrimination policy</a></li>
+                        <li><a href="#esg">ESG Impact</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-title">For customers</h3>
+                    <ul class="footer-links">
+                        <li><a href="#reviews">Nestlup reviews</a></li>
+                        <li><a href="#categories">Categories near you</a></li>
+                        <li><a href="#contact">Contact us</a></li>
+                        <li><a href="#help">Help center</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#safety">Safety tips</a></li>
+                        <li><a href="#loyalty">Loyalty Program</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-title">For professionals</h3>
+                    <ul class="footer-links">
+                        <li><a href="#register">Register as a professional</a></li>
+                        <li><a href="#pro-help">Professional help</a></li>
+                        <li><a href="#pro-blog">Professional blog</a></li>
+                        <li><a href="#partner">Become our partner</a></li>
+                        <li><a href="#growth">Business growth tools</a></li>
+                        <li><a href="#pro-support">Professional support</a></li>
+                        <li><a href="#app-pro">Download pro app</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3 class="footer-title">Social links</h3>
+                    <div class="social-links">
+                        <a href="#twitter" class="social-icon" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#facebook" class="social-icon" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#instagram" class="social-icon" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#linkedin" class="social-icon" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+
+                    <div class="app-downloads">
+                        <h4 class="app-title">Download Our App</h4>
+                        <a href="#appstore" class="app-button app-store">
+                            <i class="fab fa-apple"></i>
+                            <span>
+                                <small>Download on the</small>
+                                <strong>App Store</strong>
+                            </span>
+                        </a>
+                        <a href="#playstore" class="app-button play-store">
+                            <i class="fab fa-google-play"></i>
+                            <span>
+                                <small>Get it on</small>
+                                <strong>Google Play</strong>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Section -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="footer-date">* As on <span id="currentDate">December 31, 2024</span></p>
+                    <p class="footer-copyright">
+                        &copy; Copyright 2025 Nestlup Home Services Limited (formerly known as Nestlup Technologies India Limited and Nestlup Technologies India Private Limited) All rights reserved. | CIN: L74140DL2014PLC274413
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ========== SEARCH FUNCTIONALITY ==========
+        const searchInput = document.getElementById("serviceSearch");
+        const clearBtn = document.getElementById("clearSearch");
+        const serviceCards = document.querySelectorAll(".service-card");
+        const noResults = document.getElementById("noResults");
+        let currentCategory = 'all';
+
+        function filterServices() {
+            const query = searchInput.value.trim().toLowerCase();
+            let foundAny = false;
+
+            serviceCards.forEach(card => {
+                const searchText = card.getAttribute("data-search").toLowerCase();
+                const category = card.getAttribute("data-category");
+                const matchQuery = searchText.includes(query);
+                const matchCategory = currentCategory === 'all' || category === currentCategory;
+
+                if ((query === "" || matchQuery) && matchCategory) {
+                    card.style.display = "";
+                    foundAny = true;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            noResults.style.display = foundAny ? "none" : "block";
+
+            if (query.length > 0) {
+                clearBtn.classList.add("show");
+            } else {
+                clearBtn.classList.remove("show");
+            }
+
+            document.getElementById("resultInfo").textContent = foundAny ? `Found ${document.querySelectorAll(".service-card[style='']").length} services` : "No services found";
+        }
+
+        searchInput.addEventListener("input", filterServices);
+
+        clearBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            filterServices();
+        });
+
+        function searchService(service) {
+            searchInput.value = service;
+            filterServices();
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            filterServices();
+        }
+
+        // ========== QUERY FUNCTIONALITY ==========
+        const queryForm = document.getElementById("queryForm");
+        const queryList = document.getElementById("queryList");
+
+        function displayQueries() {
+            const queries = JSON.parse(localStorage.getItem("queries")) || [];
+            queryList.innerHTML = "";
+            queries.slice(-3).reverse().forEach(q => {
+                const div = document.createElement("div");
+                div.classList.add("border", "rounded", "p-3", "mb-3", "bg-white");
+                div.innerHTML = `<h5>${q.email}</h5><p>${q.comment}</p>`;
+                queryList.appendChild(div);
+            });
+        }
+
+        queryForm.addEventListener("submit", e => {
+            e.preventDefault();
+            const email = document.getElementById("queryEmail").value.trim();
+            const comment = document.getElementById("queryComment").value.trim();
+
+            if (!email || !comment) {
+                alert("Please fill all fields");
+                return;
+            }
+
+            const queries = JSON.parse(localStorage.getItem("queries")) || [];
+            queries.push({ email, comment });
+            localStorage.setItem("queries", JSON.stringify(queries));
+            queryForm.reset();
+            displayQueries();
+            alert("Thank you for your query! We will get back to you soon.");
+        });
+
+        displayQueries();
+
+        // ========== LOGIN CHECK ==========
+        window.addEventListener('load', function() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                const authButtons = document.querySelector('.auth-buttons');
+                authButtons.innerHTML = `
+                    <span style="color: var(--primary-color); font-weight: bold; margin-right: 15px;">
+                        👤 ${user.name}
+                    </span>
+                    <a href="dashcu.html" class="btn-login">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <button onclick="logout()" class="btn-login" style="background: linear-gradient(135deg, var(--danger-color) 0%, #c82333 100%);">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                `;
+            }
+        });
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+        }
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', { 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+    });
+
+      // Example animation on scroll: fade in cards
+        const fadeElems = document.querySelectorAll('.fade-in');
+
+        function checkVisibility() {
+            const triggerBottom = window.innerHeight * 0.9;
+
+            fadeElems.forEach(elem => {
+                const rect = elem.getBoundingClientRect();
+                if(rect.top < triggerBottom) {
+                    elem.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkVisibility);
+        window.addEventListener('load', checkVisibility);
+
+          document.addEventListener('DOMContentLoaded', () => {
+      const wrap = document.querySelector('.img-wrap');
+      const imgs = document.querySelectorAll('.img-wrap img');
+      const prev = document.querySelector('.prev');
+      const next = document.querySelector('.next');
+      let idx = 0;
+      function showImg() {
+       wrap.style.transform = `translateX(-${idx * 100}%)`;
+}
+        next.addEventListener('click', () => {
+        idx = (idx + 1) % imgs.length;
+      showImg();
+});
+            prev.addEventListener('click', () => {
+  idx = (idx - 1 + imgs.length) % imgs.length;
+        showImg();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') next.click();
+        if (e.key === 'ArrowLeft') prev.click();
+      });
+      setInterval(() => { idx = (idx + 1) % imgs.length; showImg(); }, 3000);
+      showImg();
+});
+
+
+    </script>
+    </script>
+</body>
+</html>

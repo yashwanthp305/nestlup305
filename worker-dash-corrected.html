@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceHub Pro - Worker Portal</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-cream-50);
+            color: var(--color-charcoal-800);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--color-white);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .worker-status {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .worker-info-display {
+            text-align: right;
+            font-size: 13px;
+        }
+
+        .worker-info-display .worker-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .worker-email {
+            opacity: 0.9;
+            font-size: 12px;
+        }
+
+        #logoutBtn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--color-white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        #logoutBtn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert.success {
+            background: #efe;
+            color: #3c3;
+            border: 1px solid #cfc;
+        }
+
+        .alert.error {
+            background: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: var(--color-gray-300);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-teal-600);
+            margin-bottom: 5px;
+        }
+
+        .section {
+            background: var(--color-white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            color: var(--color-charcoal-800);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ddd;
+        }
+    </style>
+    <!-- LINK AUTH.JS -->
+    <script src="auth-fixed-v2.js"></script>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <h1 class="header-name">👷 Worker Dashboard</h1>
+            <div class="worker-status">Status: Loading...</div>
+        </div>
+        <div class="header-right">
+            <div class="worker-info-display">
+                <div class="worker-name">Loading...</div>
+                <div class="worker-email">Loading...</div>
+            </div>
+            <button id="logoutBtn">🚪 Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="alert" class="alert"></div>
+
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <div class="stat-value">127</div>
+                <div style="font-size: 12px; color: #666;">+12 this month</div>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Orders</h3>
+                <div class="stat-value">5</div>
+                <div style="font-size: 12px; color: #666;">2 urgent</div>
+            </div>
+            <div class="stat-card">
+                <h3>Monthly Earnings</h3>
+                <div class="stat-value">₹45,890</div>
+                <div style="font-size: 12px; color: #666;">+8% increase</div>
+            </div>
+            <div class="stat-card">
+                <h3>Average Rating</h3>
+                <div class="stat-value">4.8</div>
+                <div style="font-size: 12px; color: #666;">Excellent</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>✅ Status</h2>
+            <p id="statusMessage">Loading your status...</p>
+        </div>
+
+        <div class="section">
+            <h2>❓ Help & Support</h2>
+            <p>Need assistance? Contact our support team:</p>
+            <p style="margin-top: 10px;"><strong>📧 Email:</strong> support@servicehub.com</p>
+            <p><strong>📞 Phone:</strong> +91 1800-123-4567</p>
+            <p><strong>⏰ Working Hours:</strong> 24/7</p>
+        </div>
+    </div>
+
+    <script>
+        console.log('Worker Dashboard loaded');
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded on worker-dash.html');
+
+            // Initialize auth system
+            initializeAuthSystem();
+
+            // Protect this page - only workers can access
+            if (!protectRoute('worker')) {
+                console.error('User is not a worker, redirect already happened');
+                return;
+            }
+
+            console.log('Worker access verified');
+
+            // Get current user
+            const user = getCurrentUser();
+            console.log('Current user:', user);
+
+            if (user) {
+                // Update header
+                const headerName = document.querySelector('.header-name');
+                if (headerName) {
+                    headerName.textContent = '👷 ' + user.name + ' - Dashboard';
+                }
+
+                // Update worker info
+                const workerNameEl = document.querySelector('.worker-name');
+                if (workerNameEl) {
+                    workerNameEl.textContent = user.name;
+                }
+
+                const workerEmailEl = document.querySelector('.worker-email');
+                if (workerEmailEl) {
+                    workerEmailEl.textContent = user.email;
+                }
+
+                // Update status
+                const users = JSON.parse(localStorage.getItem('platformUsers'));
+                const workerData = users.approvedWorkers.find(w => w.id === user.userId);
+
+                const statusDisplay = document.querySelector('.worker-status');
+                if (statusDisplay) {
+                    if (workerData && workerData.approved) {
+                        statusDisplay.innerHTML = '<span style="background: #10b981; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px;">✓ Approved & Active</span>';
+                    }
+                }
+
+                const statusMessage = document.getElementById('statusMessage');
+                if (statusMessage) {
+                    statusMessage.innerHTML = '<span style="background: #10b981; color: white; padding: 8px 16px; border-radius: 6px; font-size: 14px;">✓ Your account is approved and active. You can now accept orders!</span>';
+                }
+
+                // Setup logout button
+                const logoutBtn = document.getElementById('logoutBtn');
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        console.log('Logout button clicked');
+
+                        if (confirm('Are you sure you want to logout?')) {
+                            console.log('User confirmed logout');
+
+                            // Call logout function
+                            const result = logout();
+                            console.log('Logout result:', result);
+
+                            // Show message
+                            const alert = document.getElementById('alert');
+                            alert.textContent = 'Logging out...';
+                            alert.className = 'alert show success';
+
+                            // Wait 1 second then redirect
+                            setTimeout(() => {
+                                console.log('Redirecting to login-premium.html');
+                                window.location.href = 'login-premium.html';
+                            }, 1000);
+                        } else {
+                            console.log('User cancelled logout');
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
